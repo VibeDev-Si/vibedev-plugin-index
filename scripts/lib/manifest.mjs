@@ -136,6 +136,34 @@ export function declaresDsh(manifest) {
 }
 
 /**
+ * The first of `candidates` a version installs on: DSH's install-time check passes there, and the `engines.dsh` range
+ * the index lists for it, when any, admits it.
+ * @param {object} manifest - the version's manifest.
+ * @param {string[]} candidates - exact DSH versions, preferred first.
+ * @param {string} [listed] - the `engines.dsh` range the index lists for the version.
+ * @returns {string | undefined} the DSH version, or undefined when the version installs on none of them.
+ */
+export function admittingDsh(manifest, candidates, listed) {
+  return candidates.find(version => Object.keys(unmetDshRequirements(manifest, version)).length === 0
+    && (listed === undefined || dshSatisfies(version, listed)))
+}
+
+/**
+ * The `engines.dsh` range an index lists for a version whose package states no DSH requirement while its list entry
+ * asks for one (`dshGuard: true`): from the oldest DSH version the review ran on up to, not including, the next minor
+ * version (the next major version from 1.0.0), prereleases included. `["0.2.3-alpha.2"]` gives
+ * `>=0.2.3-alpha.2 <0.3.0-0`.
+ * @param {string[]} testedOn - exact DSH versions from the version's review.
+ * @returns {string | undefined} the range, or undefined when testedOn names no exact version.
+ */
+export function guardRange(testedOn) {
+  const lowest = testedOn.filter(version => semver.valid(version) === version).sort(semver.compare)[0]
+  if (lowest === undefined) return undefined
+  const { major, minor } = semver.parse(lowest)
+  return `>=${lowest} <${major === 0 ? `0.${minor + 1}.0` : `${major + 1}.0.0`}-0`
+}
+
+/**
  * Install-time scripts of a package: registry lifecycle scripts, and the implicit `node-gyp rebuild` that npm and
  * pnpm run for a root `binding.gyp` without an install script.
  * @param {object} manifest - parsed manifest.
