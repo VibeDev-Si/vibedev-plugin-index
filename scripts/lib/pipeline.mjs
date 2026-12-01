@@ -12,7 +12,7 @@ import semver from 'semver'
 import { CAPABILITY_LABELS, loadCatalog } from './catalog.mjs'
 import { readDisplayMetadata } from './display.mjs'
 import {
-  declaresDsh, dshRange, dshSatisfies, installScripts, isBundle, isOsiLicense, unmetDshRequirements,
+  admittingDsh, declaresDsh, dshRange, dshSatisfies, guardRange, installScripts, isBundle, isOsiLicense, unmetDshRequirements,
 } from './manifest.mjs'
 import { fetchPackument, fetchTarball, PUBLIC_REGISTRY } from './npm.mjs'
 
@@ -81,30 +81,66 @@ async function checkVersion(plugin, listed, packument, catalog, report) {
   const stale = review.installScripts.filter(name => !scripts.includes(name))
   if (stale.length > 0) warn(`review.installScripts lists ${stale.join(', ')}, which the package does not have`)
   if (published.hasInstallScript === true && scripts.length === 0) warn('npm reports hasInstallScript, but no install script was found in the tarball')
-  const range = dshRange(manifest)
-  if (range instanceof Error) error(`${range.message}; DSH would refuse it on every version`)
-  else if (range !== undefined && !dshSatisfies(target, range)) error(`engines.dsh ${JSON.stringify(range)} does not admit the target DSH ${target}`)
-  const unmet = unmetDshRequirements(manifest, target)
-  if (Object.keys(unmet).length > 0) error(`DSH ${target} would refuse installation: unmet ${JSON.stringify(unmet)}`)
-  if (!review.testedOn.includes(target)) {
-    if (declaresDsh(manifest)) warn(`review.testedOn does not include the target DSH ${target}`)
-    else error(`declares no DSH requirement (no engines.dsh, no @deepseek-ai/dsh-* peer) and review.testedOn does not include the target DSH ${target}`)
-  }
+  const dsh = checkDsh(manifest, review, target, { dshGuard: plugin.dshGuard === true })
+  dsh.errors.forEach(error)
+  dsh.warnings.forEach(warn)
   if (manifest.repository === undefined) warn('package.json names no source repository')
   return {
     label, files, manifest, review,
     facts: {
       version: listed.version, license: manifest.license, unpackedBytes: files.bytes, fileCount: files.count,
-      tarballBytes: tarball.tarballBytes, engines: range instanceof Error ? null : range ?? null, installScripts: scripts,
+      tarballBytes: tarball.tarballBytes, engines: dsh.range ?? null, installScripts: scripts,
       published: time,
     },
     release: {
       version: listed.version,
       publishTimestamp: Math.floor(Date.parse(time) / 1000),
       source: { type: 'npm' },
-      ...typeof range === 'string' ? { engines: { dsh: range } } : {},
+      ...dsh.range === undefined ? {} : { engines: { dsh: dsh.range } },
     },
   }
+}
+
+/**
+ * Check where one listed version installs, and the `engines.dsh` range the index lists for it.
+ *
+ * The target DSH comes first. A version the target refuses may still be listed for a DSH version its review ran on
+ * (`review.testedOn`), so the list can carry releases for an older and a newer DSH side by side, as the official
+ * connectors pin their DSH peers to one DSH version each; Discover offers each version only where it installs. A
+ * package that states no DSH requirement must have been run on the target, unless its entry sets `dshGuard: true`:
+ * then the index lists it only from the oldest DSH its review ran on, up to the next minor version.
+ * @param {object} manifest - the version's package.json.
+ * @param {{ testedOn: string[] }} review - the version's review record.
+ * @param {string} target - `target.dsh` of the list.
+ * @param {{ dshGuard?: boolean }} [options] - the plugin entry's `dshGuard`.
+ * @returns {{ errors: string[], warnings: string[], range?: string }} the problems, and the listed range when any.
+ */
+export function checkDsh(manifest, review, target, { dshGuard = false } = {}) {
+  const errors = []
+  const warnings = []
+  const range = dshRange(manifest)
+  if (range instanceof Error) return { errors: [`${range.message}; DSH would refuse it on every version`], warnings }
+  const guard = dshGuard && range === undefined ? guardRange(review.testedOn) : undefined
+  if (dshGuard && range !== undefined) warnings.push('dshGuard has no effect: the package states its own DSH requirement')
+  const listed = range ?? guard
+  const tested = review.testedOn.filter(version => version !== target)
+  const onTarget = admittingDsh(manifest, [target], listed) !== undefined
+  if (!onTarget && admittingDsh(manifest, tested, listed) === undefined) {
+    const others = tested.join(', ')
+    if (range !== undefined && !dshSatisfies(target, range)) {
+      errors.push(`engines.dsh ${JSON.stringify(range)} does not admit the target DSH ${target}${others === '' ? '' : ` or any DSH version in review.testedOn (${others})`}`)
+    }
+    const unmet = unmetDshRequirements(manifest, target)
+    if (Object.keys(unmet).length > 0) {
+      errors.push(`DSH ${target} would refuse installation: unmet ${JSON.stringify(unmet)}${others === '' ? '' : `, and so would every DSH version in review.testedOn (${others})`}`)
+    }
+  }
+  if (!review.testedOn.includes(target)) {
+    if (!declaresDsh(manifest) && guard === undefined) errors.push(`declares no DSH requirement (no engines.dsh, no @deepseek-ai/dsh-* peer) and review.testedOn does not include the target DSH ${target}`)
+    // A version listed only for another DSH version is not expected to have been tested on the target.
+    else if (onTarget) warnings.push(`review.testedOn does not include the target DSH ${target}`)
+  }
+  return { errors, warnings, ...listed === undefined ? {} : { range: listed } }
 }
 
 async function checkPlugin(plugin, catalog, report, registry) {

@@ -4,9 +4,10 @@ import { test } from 'node:test'
 import { gzipSync } from 'node:zlib'
 import { checkCatalog } from '../scripts/lib/catalog.mjs'
 import { readDisplayMetadata, repositoryUrl } from '../scripts/lib/display.mjs'
-import { dshRange, installScripts, isBundle, isOsiLicense, unmetDshRequirements } from '../scripts/lib/manifest.mjs'
+import { admittingDsh, dshRange, guardRange, installScripts, isBundle, isOsiLicense, unmetDshRequirements } from '../scripts/lib/manifest.mjs'
 import { integrityMatches } from '../scripts/lib/npm.mjs'
 import { PackageFiles } from '../scripts/lib/package-files.mjs'
+import { checkDsh } from '../scripts/lib/pipeline.mjs'
 import { createTar, readTarball } from '../scripts/lib/tar.mjs'
 
 test('createTar writes a ustar archive that readTarball reads back, including long paths', () => {
@@ -104,6 +105,66 @@ test('unmetDshRequirements matches DSH install-time checks', () => {
   assert.deepEqual(unmetDshRequirements({}, '0.2.1-rc.2'), {})
 })
 
+/** Peers of an official connector release, which pin every DSH package to the DSH version it was built with. */
+const pinned = version => ({ peerDependencies: { '@deepseek-ai/cordis': '~4.2.0-alpha.1', '@deepseek-ai/dsh-skill': version, '@deepseek-ai/dsh-cli-account': version } })
+
+test('admittingDsh picks the first DSH version a version installs on, within a listed range', () => {
+  assert.equal(admittingDsh(pinned('0.2.3-alpha.3'), ['0.2.3-alpha.2', '0.2.3-alpha.3']), '0.2.3-alpha.3')
+  assert.equal(admittingDsh(pinned('0.2.3-alpha.3'), ['0.2.3-alpha.2']), undefined)
+  assert.equal(admittingDsh({ engines: { dsh: '>=0.2.0-rc.2 <0.3.0' } }, ['0.2.3-alpha.2', '0.2.1-rc.2']), '0.2.3-alpha.2')
+  assert.equal(admittingDsh({}, ['0.2.3-alpha.2'], '>=0.2.3-alpha.3 <0.3.0-0'), undefined)
+  assert.equal(admittingDsh({}, ['0.2.3-alpha.2', '0.2.3-alpha.3'], '>=0.2.3-alpha.3 <0.3.0-0'), '0.2.3-alpha.3')
+  assert.equal(admittingDsh({}, []), undefined)
+})
+
+test('guardRange lists from the oldest tested DSH up to the next minor version', () => {
+  assert.equal(guardRange(['0.2.3-alpha.2']), '>=0.2.3-alpha.2 <0.3.0-0')
+  assert.equal(guardRange(['0.2.3-alpha.3', '0.2.3-alpha.2']), '>=0.2.3-alpha.2 <0.3.0-0')
+  assert.equal(guardRange(['1.4.0-rc.1']), '>=1.4.0-rc.1 <2.0.0-0')
+  assert.equal(guardRange([]), undefined)
+})
+
+test('checkDsh keeps the target-only rules for versions that install on the target', () => {
+  const review = testedOn => ({ testedOn })
+  assert.deepEqual(checkDsh({ engines: { dsh: '>=0.2.0-rc.2 <0.3.0' } }, review(['0.2.3-alpha.2']), '0.2.3-alpha.2'),
+    { errors: [], warnings: [], range: '>=0.2.0-rc.2 <0.3.0' })
+  assert.deepEqual(checkDsh({ engines: { dsh: '>=0.2.0-rc.2 <0.3.0' } }, review(['0.2.2-rc.5']), '0.2.3-alpha.2'),
+    { errors: [], warnings: ['review.testedOn does not include the target DSH 0.2.3-alpha.2'], range: '>=0.2.0-rc.2 <0.3.0' })
+  assert.deepEqual(checkDsh({}, review(['0.2.3-alpha.2']), '0.2.3-alpha.2'), { errors: [], warnings: [] })
+  assert.deepEqual(checkDsh({}, review(['0.2.2-rc.2']), '0.2.3-alpha.2').errors,
+    ['declares no DSH requirement (no engines.dsh, no @deepseek-ai/dsh-* peer) and review.testedOn does not include the target DSH 0.2.3-alpha.2'])
+  assert.deepEqual(checkDsh({ engines: { dsh: 'workspace:^' } }, review(['0.2.3-alpha.2']), '0.2.3-alpha.2').errors,
+    ['DSH range "workspace:^" is not a valid SemVer range; DSH would refuse it on every version'])
+})
+
+test('checkDsh lists a version the target refuses for a DSH version its review ran on', () => {
+  // Releases for two DSH versions side by side, each pinned to its own DSH and tested there.
+  assert.deepEqual(checkDsh(pinned('0.2.3-alpha.2'), { testedOn: ['0.2.3-alpha.2'] }, '0.2.3-alpha.2'), { errors: [], warnings: [], range: '0.2.3-alpha.2' })
+  assert.deepEqual(checkDsh(pinned('0.2.3-alpha.3'), { testedOn: ['0.2.3-alpha.3'] }, '0.2.3-alpha.2'), { errors: [], warnings: [], range: '0.2.3-alpha.3' })
+  // A version neither the target nor a tested DSH version installs is refused, and the message names both.
+  assert.deepEqual(checkDsh(pinned('0.2.3-alpha.3'), { testedOn: ['0.2.3-alpha.2'] }, '0.2.3-alpha.2').errors,
+    ['engines.dsh "0.2.3-alpha.3" does not admit the target DSH 0.2.3-alpha.2',
+      'DSH 0.2.3-alpha.2 would refuse installation: unmet {"@deepseek-ai/dsh-skill":"0.2.3-alpha.3","@deepseek-ai/dsh-cli-account":"0.2.3-alpha.3"}'])
+  assert.deepEqual(checkDsh(pinned('0.2.3-alpha.3'), { testedOn: ['0.2.2-rc.5'] }, '0.2.3-alpha.2').errors,
+    ['engines.dsh "0.2.3-alpha.3" does not admit the target DSH 0.2.3-alpha.2 or any DSH version in review.testedOn (0.2.2-rc.5)',
+      'DSH 0.2.3-alpha.2 would refuse installation: unmet {"@deepseek-ai/dsh-skill":"0.2.3-alpha.3","@deepseek-ai/dsh-cli-account":"0.2.3-alpha.3"}, and so would every DSH version in review.testedOn (0.2.2-rc.5)'])
+})
+
+test('checkDsh with dshGuard lists a package without a DSH requirement only from the DSH its review ran on', () => {
+  const cordisOnly = { peerDependencies: { '@deepseek-ai/cordis': '~4.2.0-alpha.2' } }
+  assert.deepEqual(checkDsh(cordisOnly, { testedOn: ['0.2.3-alpha.2'] }, '0.2.3-alpha.2', { dshGuard: true }),
+    { errors: [], warnings: [], range: '>=0.2.3-alpha.2 <0.3.0-0' })
+  // Not tested on the target, and listed only from 0.2.3-alpha.3: neither an error nor a warning.
+  assert.deepEqual(checkDsh(cordisOnly, { testedOn: ['0.2.3-alpha.3'] }, '0.2.3-alpha.2', { dshGuard: true }),
+    { errors: [], warnings: [], range: '>=0.2.3-alpha.3 <0.3.0-0' })
+  // Without dshGuard the same package lists for any DSH and must have been run on the target.
+  assert.deepEqual(checkDsh(cordisOnly, { testedOn: ['0.2.3-alpha.3'] }, '0.2.3-alpha.2').errors,
+    ['declares no DSH requirement (no engines.dsh, no @deepseek-ai/dsh-* peer) and review.testedOn does not include the target DSH 0.2.3-alpha.2'])
+  // A package that states its own requirement keeps it.
+  assert.deepEqual(checkDsh({ engines: { dsh: '>=0.2.0-rc.2 <0.3.0' } }, { testedOn: ['0.2.3-alpha.2'] }, '0.2.3-alpha.2', { dshGuard: true }),
+    { errors: [], warnings: ['dshGuard has no effect: the package states its own DSH requirement'], range: '>=0.2.0-rc.2 <0.3.0' })
+})
+
 test('isBundle, installScripts, and licenses', () => {
   assert.equal(isBundle({ dsh: { bundle: { patch: './cordis.patch.yml' } } }), true)
   assert.equal(isBundle({ dsh: { bundle: {} } }), false)
@@ -168,4 +229,11 @@ test('checkCatalog rejects ranges, tags, missing integrity, and capability label
   assert.ok(checkCatalog(catalog([noIntegrity])).errors.some(error => error.endsWith('integrity: is required')))
   const reserved = { ...catalog([]), labels: { network: { en: 'Net' } } }
   assert.ok(checkCatalog(reserved).errors.some(error => error.includes('capability label')))
+})
+
+test('checkCatalog accepts dshGuard only as true or false', () => {
+  const entry = dshGuard => ({ name: 'p', category: 'tools', tags: [], maintainer: 'm@x.io', dshGuard, versions: [{ version: '1.0.0', integrity: `sha512-${'A'.repeat(86)}==`, review: validReview() }] })
+  assert.deepEqual(checkCatalog(catalog([entry(true)])).errors, [])
+  assert.deepEqual(checkCatalog(catalog([entry(false)])).errors, [])
+  assert.deepEqual(checkCatalog(catalog([entry('yes')])).errors, ['$.plugins[0].dshGuard: must be true or false'])
 })

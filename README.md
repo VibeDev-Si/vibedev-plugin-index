@@ -31,7 +31,7 @@ VibeDev 使用上游 DeepSeek Harness 自带的插件市场：Host 端服务 `@d
 1. **开源许可**：`package.json` 的 `license` 是 OSI 批准的 SPDX 许可证（见 `scripts/lib/manifest.mjs` 的列表），且与审核记录一致；包内应附带许可证文本（缺失会警告，需在记录中说明）。
 2. **发布在 npm**：来自 registry.npmjs.org，并声明 `dsh.bundle`（可安装的 DSH bundle）。不收录 Git、tarball 或私有源。
 3. **精确版本**：每个版本单独审核，记录版本号和 npm 的 `dist.integrity`（sha512）。不接受范围（`^1.0.0`）或标签（`latest`）。
-4. **兼容当前 VibeDev 的 DSH 版本**（`plugins.yml` 的 `target.dsh`，现在是 `0.2.2-rc.2`）：发现页的兼容判断和安装时的检查都必须通过；完全没有 DSH 声明（无 `engines.dsh`、无 dsh peer）的包，必须由审核人在目标版本上实际运行过（`testedOn`）。
+4. **兼容当前 VibeDev 的 DSH 版本**（`plugins.yml` 的 `target.dsh`，现在是 `0.2.3-alpha.2`）：发现页的兼容判断和安装时的检查都必须通过。目标版本装不上的版本，只要能装在它审核记录 `testedOn` 列出的某个 DSH 版本上，也可以收录：这样同一个插件可以同时列出面向上一版和下一版 DSH 的版本（例如官方连接器把 dsh-* peer 精确固定在各自的 DSH 版本），发现页只在装得上的 DSH 上提供各个版本。完全没有 DSH 声明（无 `engines.dsh`、无 dsh peer）的包，必须由审核人在目标版本上实际运行过（`testedOn`）；也可以在条目上写 `dshGuard: true`，构建时给每个版本加上 `engines.dsh: ">=<testedOn 中最低的版本> <下一个次版本>-0"`，只在审核过的 DSH 版本起提供（例如 peer 了 `@deepseek-ai/cordis`、但不声明 DSH 要求的 MCP 连接器）。
 5. **行为已声明**：网络（访问哪些主机；`*` 表示用户或 Agent 选择的网站，例如它驱动的浏览器）、文件（none/read/write）、DSH 配置（none/read/write）、子进程（启动哪些程序）都写进审核记录；构建时据此给条目加上「联网」「运行外部程序」「写入文件」「修改 DSH 配置」「安装脚本」标签。遥测必须写明，默认开启的第三方遥测要产品负责人批准。
 6. **没有未经审核的安装脚本**：包自身的 `preinstall`/`install`/`postinstall` 和 `binding.gyp` 必须逐项记录在 `installScripts`，否则校验失败；依赖树里的安装脚本用 `npm run inspect -- <name>@<version> --deps` 检查。
 7. **体量限制**：解包后不超过 20 MiB（`policy.maxUnpackedBytes`），超出时必须写 `sizeException` 说明理由；依赖越少越好。
@@ -69,7 +69,7 @@ VibeDev 使用上游 DeepSeek Harness 自带的插件市场：Host 端服务 `@d
 
 - [ ] 运行 `npm run review -- <name>@<version> --dsh <DSH 检出>`，把 `reviews/` 下生成的记录一起提交。记录包含许可证、兼容性、安装脚本、体量、依赖树、代码线索和安装试用结果。
 - [ ] 许可证是 OSI 许可证，与仓库和包内 LICENSE 一致。
-- [ ] `dsh.bundle` 存在；`engines.dsh`（或 dsh peers）允许 `target.dsh`。
+- [ ] `dsh.bundle` 存在；`engines.dsh`（或 dsh peers）允许 `target.dsh`，或者允许 `testedOn` 里的某个 DSH 版本。
 - [ ] 包和依赖树都没有未审核的安装脚本。
 - [ ] 体量与依赖数合理。
 - [ ] 阅读代码（不只看扫描结果），确认网络主机、文件读写、DSH 配置写入、子进程、环境变量和凭据读取、`eval`/动态代码、遥测。
@@ -283,7 +283,7 @@ A version must meet all of these; `npm run validate` checks the machine-checkabl
 1. **Open-source license**: `package.json` `license` is an OSI-approved SPDX license (list in `scripts/lib/manifest.mjs`) and matches the review record; the package should ship its license text (a missing file is a warning to explain in the record).
 2. **Published on npm** (registry.npmjs.org) and declares `dsh.bundle`. No Git, tarball, or private sources.
 3. **Exact version**: each version is reviewed on its own and recorded with its npm `dist.integrity` (sha512). No ranges (`^1.0.0`) or tags (`latest`).
-4. **Compatible with the DSH version VibeDev ships** (`target.dsh`, now `0.2.2-rc.2`) in both the Discover check and the install-time check; a package with no DSH declaration at all must have been run on the target by the reviewer (`testedOn`).
+4. **Compatible with the DSH version VibeDev ships** (`target.dsh`, now `0.2.3-alpha.2`) in both the Discover check and the install-time check. A version the target refuses may still be listed when it installs on a DSH version its review lists in `testedOn`, so one plugin can carry releases for an older and a newer DSH side by side (the official connectors pin their dsh-* peers to one DSH version each); Discover offers each version only where it installs. A package with no DSH declaration at all must have been run on the target by the reviewer (`testedOn`), or its entry sets `dshGuard: true`: the build then lists each version with `engines.dsh: ">=<lowest testedOn version> <next minor>-0"`, so it is offered only from the DSH it was reviewed on (for example an MCP connector that peers `@deepseek-ai/cordis` without declaring a DSH requirement).
 5. **Declared behavior**: network hosts (`*` for sites the user or the agent chooses, such as a browser it drives), file access (none/read/write), DSH configuration access (none/read/write), and programs started are recorded; the build turns them into the labels Uses the network, Runs programs, Writes files, Changes DSH settings, and Install scripts. Telemetry must be declared; third-party telemetry that is on by default needs the product owner's approval.
 6. **No unreviewed install scripts**: `preinstall`/`install`/`postinstall` and `binding.gyp` must each be listed in `installScripts`, or validation fails; check the dependency tree with `npm run inspect -- <name>@<version> --deps`.
 7. **Size**: at most 20 MiB unpacked (`policy.maxUnpackedBytes`) unless `sizeException` gives the reason; few dependencies.
@@ -312,7 +312,7 @@ A removal needs only steps 3–6: delete the version or the whole plugin from `p
 
 - [ ] Run `npm run review -- <name>@<version> --dsh <DSH checkout>` and commit the record it writes under `reviews/`. The record covers license, compatibility, install scripts, size, the dependency tree, code hints, and the install trial.
 - [ ] License is OSI-approved and matches the repository and the packaged LICENSE.
-- [ ] `dsh.bundle` exists; `engines.dsh` (or the dsh peers) admits `target.dsh`.
+- [ ] `dsh.bundle` exists; `engines.dsh` (or the dsh peers) admits `target.dsh`, or a DSH version in `testedOn`.
 - [ ] No unreviewed install scripts in the package or its dependency tree.
 - [ ] Size and dependency count are reasonable.
 - [ ] Read the code, not only the scan: network hosts, file writes, DSH configuration writes, child processes, environment and credential reads, `eval`/dynamic code, telemetry.

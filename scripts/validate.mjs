@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Validate the curated list: structure, exact pinned versions, existence on npm with matching integrity, the
- * inclusion rules (bundle, OSI license, install scripts, size, DSH compatibility with `target.dsh`), and the
+ * inclusion rules (bundle, OSI license, install scripts, size, DSH compatibility with `target.dsh` or a DSH version
+ * in the version's `review.testedOn`), and the
  * generated index against the format-1 validator DSH itself uses. With `--index`, also check that a built
  * `index.json` is valid and equal to what the list generates.
  *
