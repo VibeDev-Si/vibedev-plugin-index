@@ -254,99 +254,6 @@ plugins:
             product owner's decision (CANDIDATES.md). Install trials on DSH 0.2.2-alpha.2 and 0.2.1-rc.2: ACTIVE after
             hot install and after restart; no outbound connection at startup; POST /api/dsh-context/balance read
             DEEPSEEK_API_KEY once and made one request to api.deepseek.com.
-  - name: "@vibedev-si/dsh-remote"
-    category: integration
-    tags: [vibedev]
-    autoPublish: true
-    maintainer: https://github.com/VibeDev-Si/dsh-remote/issues
-    display:
-      title:
-        en: VibeDev Remote
-        zh: VibeDev 远程访问
-      description:
-        en: >-
-          Lets your phone reach this computer's VibeDev from outside: the desktop dials out to the VibeDev relay, and
-          after signing in with the same account and verifying the phone, the phone continues sessions, sends prompts,
-          reads history, answers approvals and opens files inside the workspaces you select. Remote access is off until
-          the owner enables it, and every connection can be refused or revoked on the desktop. Needs a VibeDev account
-          with remote access granted; the computer must stay online, and nothing runs in the cloud.
-        zh: >-
-          让手机在外网连到这台电脑上的 VibeDev：电脑主动出站连接 VibeDev 中继，手机用同一账号登录并完成可信验证后，可以继续会话、
-          发送消息、查看历史、处理审批，并读取你在电脑上选定工作区里的文件。远程访问默认关闭，由电脑所有者开启；每次连接都可以在电脑上
-          拒绝或随时撤销。需要 VibeDev 账号且已开通远程权限，电脑必须保持在线，不会在云端运行任何东西。
-    versions:
-      - version: 0.1.12
-        integrity: sha512-UHf97RcksLUb7CEVR2IUZCZo4JJxuVLwBe3zopndqKG3yPmgapyO8whUTI5chZ5lyo8DVDYdhbxkKlkMOSXe1Q==
-        review:
-          reviewer: VibeDev
-          date: 2026-10-29
-          license: MIT
-          testedOn: [0.2.1-rc.2, 0.2.2-rc.1, 0.2.2-rc.2, 0.2.3-alpha.2]
-          capabilities:
-            network: [vibedev.studio, remote.vibedev.studio:24443, github.com, 127.0.0.1]
-            files: write
-            config: write
-            childProcess: [python3, cloudflared, nginx, certbot, systemctl]
-          installScripts: []
-          notes: >-
-            First-party connector published from github.com/VibeDev-Si/dsh-remote tag v0.1.12; dependency tree is ws,
-            qrcode and @deepseek-ai/schemastery, none with install scripts. No telemetry, no eval, no self-update.
-            Remote access starts disabled and is enabled only from the desktop owner's own page: the plugin then holds
-            one outbound WSS to remote.vibedev.studio:24443 (ticket in the Authorization header; frames are the
-            dsh-mobile-v1 payloads, 1 MiB cap) and never listens on a public port. Sign-in is browser PKCE against
-            vibedev.studio, and the short-lived ticket, JWKS refresh and lease-validated connection all come from that
-            origin; tokens, grants, the operation journal and the relay replay log live under the profile's
-            vibedev-remote directory with 0600 files. Capabilities come from the account's remote grant and the owner's
-            selection: conversation, sessions, history, tasks, approvals, files.read and files.write, intersected with a
-            workspace fence so a phone can only touch the desktop owner's selected workspaces. Writes: workspace uploads
-            staged for a Session, downloaded copies, and remote.json/operations.json; config writes: the Loader patch row
-            this bundle ships and, from the phone, only enabling or disabling other installed bundles - installing,
-            removing and settings edits are refused remotely, and this connector cannot be disabled from a phone.
-            Child processes only exist behind opt-in desktop features: a root-owned python3 helper for the legacy LAN
-            certificate flow (nginx/certbot/systemctl, Linux only) and the cloudflared binary downloaded from GitHub
-            releases for the optional tunnel; neither runs on a default install. Trial: installBundle of 0.1.12 into the
-            VibeDev desktop profile on DSH 0.2.1-rc.2 replaced a pinned 0.1.9 tarball, and the connector has since run
-            there across restarts with a real account, phone pairing, history, approvals and file reads. Retested
-            2026-11-09 on DSH 0.2.2-rc.1 (install trial of the vibedev-app release/desktop-0.2.2-rc.1 checkout):
-            installBundle applied and enabled, row mobile-gateway active on both starts, no outbound connection beyond
-            the npm registry, no child process, no credential read, no process left running. Retested 2026-11-13 on DSH
-            0.2.2-rc.2 (install trial of the vibedev-app release/desktop-0.2.2-rc.2 checkout) with the same result; on
-            the second start the plugin logged one retry of its session control stream and went on.
-      - version: 0.1.15
-        integrity: sha512-GEjwcVAwJV9Bc/eCqDvwVtYZrPkPwGzrV4BXjzWAy7bPObM8JKynZ+xXUcdahzwag9K5ALDXlAoHNA4zZwP8jg==
-        review:
-          reviewer: VibeDev (automated)
-          date: 2026-11-02
-          license: MIT
-          testedOn: [0.2.1-rc.2, 0.2.2-rc.1, 0.2.2-rc.2, 0.2.3-alpha.2]
-          capabilities:
-            network: [vibedev.studio, remote.vibedev.studio:24443, github.com, 127.0.0.1]
-            files: write
-            config: write
-            childProcess: [python3, cloudflared, nginx, certbot, systemctl]
-          installScripts: []
-          notes: >-
-            Automated first-party release 0.1.15 from @vibedev-si/dsh-remote; capabilities, install scripts and risk
-            notes are unchanged from 0.1.12. Retested 2026-11-09 on DSH 0.2.2-rc.1 (install trial of the vibedev-app
-            release/desktop-0.2.2-rc.1 checkout): installBundle applied and enabled, row mobile-gateway active on both
-            starts, no outbound connection beyond the npm registry, no child process, no credential read, no process left
-            running. Retested 2026-11-13 on DSH 0.2.2-rc.2 (install trial of the vibedev-app release/desktop-0.2.2-rc.2
-            checkout) with the same result; on the second start the plugin logged one retry of its session control
-            stream and went on.
-      - version: 0.1.16
-        integrity: sha512-KEd5N64mCIn+Zf1obc6ztEPigSPkM5vetzDExXZ5jvQ6/61xDRoTggTAPRU0K8h8bvKf1nZm1ZIyTHVYZPygmA==
-        review:
-          reviewer: VibeDev (automated)
-          date: 2026-11-26
-          license: MIT
-          testedOn: [0.2.1-rc.2, 0.2.2-rc.1, 0.2.2-rc.2, 0.2.3-alpha.2]
-          capabilities:
-            network: [vibedev.studio, remote.vibedev.studio:24443, github.com, 127.0.0.1]
-            files: write
-            config: write
-            childProcess: [python3, cloudflared, nginx, certbot, systemctl]
-          installScripts: []
-          notes: Automated first-party release 0.1.16 from @vibedev-si/dsh-remote; capabilities, install scripts and risk notes are unchanged from 0.1.15.
   - name: dsh-film
     category: media
     tags: [vibedev]
@@ -851,6 +758,58 @@ plugins:
             binary with curl from GitHub or registry.npmmirror.com, checks its SHA-256 and unpacks it with tar or PowerShell.
             The connector talks only to the vendor service the user signs in to and writes its own account/config files.
             No telemetry, no self-update.
+      - version: 0.2.3-alpha.4
+        integrity: sha512-uAq5S+kLh8Ml3fzqSUgnH8P63RlvIABrx+Wsk1JWsVL4Foi/wvtJWYY2R55OE+VmKyhG29IJ3iL0kftjWm1Afw==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.2.3-alpha.4]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["lark-cli", "node", "curl", "tar", "powershell"]
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.2.3-alpha.4: its DSH peers (dsh-skill,
+            dsh-subprocess, dsh-cli-account) are pinned to 0.2.3-alpha.4, so Discover offers it only there and keeps the
+            earlier releases for DSH 0.2.3-alpha.2 and 0.2.3-alpha.3. Reviewed by VibeDev from the package manifest and
+            a file-by-file comparison of the npm tarballs with 0.2.3-alpha.3; not install-trialled, testedOn names the
+            DSH it targets. Only package.json changed since 0.2.3-alpha.3: the DSH peers and dependencies (dsh-brand,
+            dsh-util-values) move to 0.2.3-alpha.4, the Cordis peer to ~4.2.0-alpha.3 and schemastery to
+            ~3.20.0-alpha.3; lib/ and skills/ are byte-identical and @larksuite/cli stays at 1.0.97, so a missing
+            lark-cli is still downloaded by that package's install script with curl from GitHub or
+            registry.npmmirror.com, checked against its SHA-256 and unpacked with tar or PowerShell. The connector talks
+            only to the vendor service the user signs in to and writes its own account/config files. No telemetry, no
+            self-update.
+      - version: 0.3.0-alpha.1
+        integrity: sha512-i9gmklklBtAx0TpDiNbYsYPGf1o+C5uSH5cDqUdMfAr/cOFYYJtUcFCf4iS+Nkdz5pOhKhlnvO74YrhNGwg5AA==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.3.0-alpha.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["lark-cli", "node", "curl", "tar", "powershell"]
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.3.0-alpha.1: its DSH peers (dsh-skill,
+            dsh-subprocess, dsh-cli-account) are pinned to 0.3.0-alpha.1, so Discover offers it only there. Reviewed by
+            VibeDev from the package manifest and a file-by-file comparison of the npm tarballs with 0.2.3-alpha.4; not
+            install-trialled, testedOn names the DSH it targets. Changes since 0.2.3-alpha.4: @larksuite/cli moves from
+            1.0.97 to 1.0.100. Its postinstall (scripts/install.js, held for pnpm approval and otherwise run by the
+            connector on the first account check) and launcher are byte-identical; its checksums.txt names the 1.0.100
+            binaries, which match the asset digests of GitHub release larksuite/cli v1.0.100, and the npm package
+            carries provenance. Per its changelog, lark-cli 1.0.98 to 1.0.100 add DPoP sign-in, manifest-based
+            distribution updates and Miaoda app commands. The skill entry now indexes the 25 guides lark-cli 1.0.100
+            embeds (the lark-minutes, lark-vc and lark-vc-agent aliases are gone) and still tells the agent not to
+            install another lark-cli or run lark-cli update; lib/ is byte-identical. DSH peers and dependencies move to
+            0.3.0-alpha.1, the Cordis peer to ~4.2.0-alpha.4. The connector talks only to the vendor service the user
+            signs in to and writes its own account/config files. No telemetry, no self-update.
 
   - name: "@deepseek-ai/dsh-dingtalk"
     category: integration
@@ -903,6 +862,56 @@ plugins:
             and skills as 0.2.3-alpha.2, downloaded from GitHub (Gitee as fallback) into the DSH cache; the download is now a
             cancellable step of the account check. The connector talks only to the vendor service the user signs in to and
             writes its own account/config files. No telemetry, no self-update.
+      - version: 0.2.3-alpha.4
+        integrity: sha512-6TihV6n3XanhCcMkWDn1yEkFLeNqiHrFlfvvFfVmIgdryieX5dP/HqQdy0IfTQIFAlZ/3aSbrkwt4vfDw9YLjQ==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.2.3-alpha.4]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["dws"]
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.2.3-alpha.4: its DSH peers (dsh-skill,
+            dsh-cli-account) are pinned to 0.2.3-alpha.4, so Discover offers it only there and keeps the earlier
+            releases for DSH 0.2.3-alpha.2 and 0.2.3-alpha.3. Reviewed by VibeDev from the package manifest and a
+            file-by-file comparison of the npm tarballs with 0.2.3-alpha.3; not install-trialled, testedOn names the DSH
+            it targets. Only package.json changed since 0.2.3-alpha.3: the DSH peers and the dsh-* dependencies move to
+            0.2.3-alpha.4, the Cordis peer to ~4.2.0-alpha.3 and schemastery to ~3.20.0-alpha.3; dsh-skill-filesystem
+            0.2.3-alpha.4 brings DSH's own dsh-fs-env, dsh-fs-patch and dsh-util-file-operations into the dependency
+            tree, which still has no install scripts. Same pinned dws release 1.0.64 and skills, downloaded from GitHub
+            (Gitee as fallback) into the DSH cache. The connector talks only to the vendor service the user signs in to
+            and writes its own account/config files. No telemetry, no self-update.
+      - version: 0.3.0-alpha.1
+        integrity: sha512-xwQYdALFOEdtrKDxprF3kozFS50jJBgMzmuzvGkhgihKPCGp9qOr62XvADTDf8xaJP6SEMNEXcNJaqD8uMZBDQ==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.3.0-alpha.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["dws"]
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.3.0-alpha.1: its DSH peers (dsh-skill,
+            dsh-cli-account) are pinned to 0.3.0-alpha.1, so Discover offers it only there. Reviewed by VibeDev from the
+            package manifest and a file-by-file comparison of the npm tarballs with 0.2.3-alpha.4; not install-trialled,
+            testedOn names the DSH it targets. Changes since 0.2.3-alpha.4: the pinned dws release moves from 1.0.64 to
+            1.0.71 (src/release.ts, lib/index.js). The sizes and SHA-256 of its five platform archives (now 18 to 26 MB)
+            and dws-skills.zip (3.7 MB) match the asset digests of GitHub release v1.0.71 of
+            DingTalk-Real-AI/dingtalk-workspace-cli; they are still downloaded from GitHub Releases with the official
+            Gitee mirror as fallback and checked before use. The skill entry follows the 1.0.71 guides (AI card
+            streaming, AI table SQL and natural-language queries, more event types). DSH peers and dependencies move to
+            0.3.0-alpha.1, the Cordis peer to ~4.2.0-alpha.4; in the dependency tree DSH's dsh-fs-env is renamed
+            dsh-fs-exec-host. The connector talks only to the vendor service the user signs in to and writes its own
+            account/config files. No telemetry, no self-update.
 
   - name: "@deepseek-ai/dsh-wecom"
     category: integration
@@ -954,6 +963,51 @@ plugins:
             and the vendor documentation; not install-trialled, testedOn names the DSH it targets. Same @wecom/cli 1.3.4 and
             skills (WecomTeam/wecom-cli at commit 4c74ff2) as 0.2.3-alpha.2; the skills download is now a cancellable step of
             the account check. The connector talks only to the vendor service the user signs in to and writes its own
+            account/config files. No telemetry, no self-update.
+      - version: 0.2.3-alpha.4
+        integrity: sha512-mX07QHC71IpfaEZ9zbIGeeMu4Ki+6mvVjZ1GP3aM/eAU5U6vjUXaHXYYxB/bsaFVD5hRIptc591fvb4Mqienaw==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.2.3-alpha.4]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["wecom-cli"]
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.2.3-alpha.4: its DSH peers (dsh-cli-account,
+            dsh-upstream-skills) are pinned to 0.2.3-alpha.4, so Discover offers it only there and keeps the earlier
+            releases for DSH 0.2.3-alpha.2 and 0.2.3-alpha.3. Reviewed by VibeDev from the package manifest and a
+            file-by-file comparison of the npm tarballs with 0.2.3-alpha.3; not install-trialled, testedOn names the DSH
+            it targets. Only package.json changed since 0.2.3-alpha.3 (DSH peers and dsh-util-values at 0.2.3-alpha.4,
+            the Cordis peer ~4.2.0-alpha.3, schemastery ~3.20.0-alpha.3); same @wecom/cli 1.3.4 and skills
+            (WecomTeam/wecom-cli at commit 4c74ff2). The connector talks only to the vendor service the user signs in to
+            and writes its own account/config files. No telemetry, no self-update.
+      - version: 0.3.0-alpha.1
+        integrity: sha512-MTHT2XJuRB6EKZbwSPNRC2Dn+0SCQOmxqRh3kdLyWxsXniTOW+YVysCFzVgJtYfTGkGYtRy83shr1z34LXUmeA==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.3.0-alpha.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["wecom-cli"]
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.3.0-alpha.1: its DSH peers (dsh-cli-account,
+            dsh-upstream-skills) are pinned to 0.3.0-alpha.1, so Discover offers it only there. Reviewed by VibeDev from
+            the package manifest and a file-by-file comparison of the npm tarballs with 0.2.3-alpha.4; not
+            install-trialled, testedOn names the DSH it targets. Changes since 0.2.3-alpha.4: the skills move from
+            WecomTeam/wecom-cli commit 4c74ff2 to 078e7e1 (2026-11-16), with a new pinned size and SHA-256 of the
+            downloaded archive, and the skill entry says wecomcli-sheet also reads and edits local Excel, CSV and TSV
+            files. @wecom/cli stays at 1.3.4. DSH peers and dsh-util-values move to 0.3.0-alpha.1, the Cordis peer to
+            ~4.2.0-alpha.4. The connector talks only to the vendor service the user signs in to and writes its own
             account/config files. No telemetry, no self-update.
 
   - name: "@deepseek-ai/dsh-tencent-meeting"
@@ -1007,13 +1061,67 @@ plugins:
             1.0.18 (its postinstall waits for pnpm approval) and tmeet skill (TencentCloud/tencentmeeting-cli tag v1.0.18) as
             0.2.3-alpha.2; the skill download is now a cancellable step of the account check. The connector talks only to the
             vendor service the user signs in to and writes its own account/config files. No telemetry, no self-update.
+      - version: 0.2.3-alpha.4
+        integrity: sha512-J9fRrPnTxsOJlESKNnc7BhXpaGswS1xEJCrUezncP+qP7qg7sWju1YLftF8cVxgvK2M3IYtHYcGJRfcD6LhijA==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.2.3-alpha.4]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["tmeet"]
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.2.3-alpha.4: its DSH peers (dsh-cli-account,
+            dsh-upstream-skills) are pinned to 0.2.3-alpha.4, so Discover offers it only there and keeps the earlier
+            releases for DSH 0.2.3-alpha.2 and 0.2.3-alpha.3. Reviewed by VibeDev from the package manifest and a
+            file-by-file comparison of the npm tarballs with 0.2.3-alpha.3; not install-trialled, testedOn names the DSH
+            it targets. Only package.json changed since 0.2.3-alpha.3 (DSH peers and dsh-util-values at 0.2.3-alpha.4,
+            the Cordis peer ~4.2.0-alpha.3, schemastery ~3.20.0-alpha.3); same @tencentcloud/tmeet 1.0.18 (its
+            postinstall waits for pnpm approval) and tmeet skill (TencentCloud/tencentmeeting-cli tag v1.0.18). The
+            connector talks only to the vendor service the user signs in to and writes its own account/config files. No
+            telemetry, no self-update.
+      - version: 0.3.0-alpha.1
+        integrity: sha512-03z2WbrW0WvfCPD7Y4qQZrWgy4kbD+z87bzwmz62TmPHMM6QbPNT7OmC/1E9MCJZDTYIo+bt3B6w3sinhlB+ZQ==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.3.0-alpha.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["tmeet"]
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.3.0-alpha.1: its DSH peers (dsh-cli-account,
+            dsh-upstream-skills) are pinned to 0.3.0-alpha.1, so Discover offers it only there. Reviewed by VibeDev from
+            the package manifest and a file-by-file comparison of the npm tarballs with 0.2.3-alpha.4; not
+            install-trialled, testedOn names the DSH it targets. Changes since 0.2.3-alpha.4: @tencentcloud/tmeet moves
+            from 1.0.18 to 1.1.3. Its postinstall is still `node scripts/cleanup.js` and still waits for pnpm approval,
+            but it now runs `tmeet event stop --force` (stopping an event-bus daemon an earlier tmeet left running)
+            instead of `tmeet auth logout`, so approving it no longer signs the shared tmeet out; the binaries still
+            ship inside the package, and the new scripts/uninstall.js is not a lifecycle script. tmeet 1.1 adds `tmeet
+            update` (check, get, set, and run, which downloads and replaces the CLI) and an `_notice.update` hint in
+            command output; the skill entry now tells the agent not to run `tmeet update run` or `tmeet update set` and
+            not to relay the hint. The tmeet skill moves to tag v1.1.3 (commit fae35f6) from v1.0.18 (e631b35). tmeet
+            1.1.3's `auth status` reads only the stored sign-in, without a server request, so the account check drops
+            its unverified state and names the user only when tmeet stored one; sign-out skips `auth logout` when the
+            account already reads signed out. DSH peers and dsh-util-values move to 0.3.0-alpha.1, the Cordis peer to
+            ~4.2.0-alpha.4. The connector talks only to the vendor service the user signs in to and writes its own
+            account/config files. No telemetry, no self-update.
 
   - name: "@deepseek-ai/dsh-tencent-docs"
     category: integration
     tags: []
     maintainer: https://github.com/deepseek-ai/deepseek-harness/issues
     # The package states no DSH requirement but peers @deepseek-ai/cordis, which every DSH version ships at its own
-    # version: list each release only from the DSH its review ran on (engines.dsh ">=<testedOn> <0.3.0-0").
+    # version: list each release only from the DSH its review ran on, up to the next minor version
+    # (engines.dsh ">=<lowest testedOn> <next minor>-0", such as ">=0.3.0-alpha.1 <0.4.0-0").
     dshGuard: true
     display:
       title:
@@ -1062,13 +1170,58 @@ plugins:
             manager, which owns the OAuth grant. Reviewed by VibeDev from the package manifest and the upstream source at tag
             dsh-v0.2.3-alpha.3; not install-trialled, testedOn names the DSH it targets. No child process, no telemetry, no
             self-update.
+      - version: 0.2.3-alpha.4
+        integrity: sha512-uQcqzi3pk5mbO7VPPAOieAM8fhgK1ZX9DFtbUgb9OwzYM1DvGig7flcO0NIO21EkVCtansTu7uvPdVs1sUjdAg==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.2.3-alpha.4]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.2.3-alpha.4. The package states no DSH
+            requirement but peers @deepseek-ai/cordis ~4.2.0-alpha.3, which DSH 0.2.3-alpha.4 ships and 0.2.3-alpha.3
+            (Cordis 4.2.0-alpha.2) does not; dshGuard lists it from DSH 0.2.3-alpha.4 (engines.dsh ">=0.2.3-alpha.4
+            <0.3.0-0"). Only package.json changed since 0.2.3-alpha.3 (the version, the Cordis peer, schemastery
+            ~3.20.0-alpha.3 and devDependencies); it registers the hosted MCP server https://docs.qq.com/openapi/mcp
+            with the shared MCP manager, which owns the OAuth grant. Reviewed by VibeDev from the package manifest and a
+            file-by-file comparison of the npm tarballs with 0.2.3-alpha.3; not install-trialled, testedOn names the DSH
+            it targets. No child process, no telemetry, no self-update.
+      - version: 0.3.0-alpha.1
+        integrity: sha512-6golfRIYF25C90owgMkHVWF36+slOtc6FW0YYslTMr+ttbCxRV/LDD41tcFiJNjBNasI8GW2b13P/Jq06VOnpA==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.3.0-alpha.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.3.0-alpha.1. The package states no DSH
+            requirement but peers @deepseek-ai/cordis ~4.2.0-alpha.4, which DSH 0.3.0-alpha.1 ships and 0.2.3-alpha.4
+            (Cordis 4.2.0-alpha.3) does not; dshGuard lists it from DSH 0.3.0-alpha.1 up to the next minor version
+            (engines.dsh ">=0.3.0-alpha.1 <0.4.0-0"). Only package.json changed since 0.2.3-alpha.4 (the version, the
+            Cordis peer, schemastery ~3.20.0-alpha.4 and devDependencies); it registers the hosted MCP server
+            https://docs.qq.com/openapi/mcp with the shared MCP manager, which owns the OAuth grant. Reviewed by VibeDev
+            from the package manifest and a file-by-file comparison of the npm tarballs with 0.2.3-alpha.4; not
+            install-trialled, testedOn names the DSH it targets. No child process, no telemetry, no self-update.
 
   - name: "@deepseek-ai/dsh-notion"
     category: integration
     tags: []
     maintainer: https://github.com/deepseek-ai/deepseek-harness/issues
     # The package states no DSH requirement but peers @deepseek-ai/cordis, which every DSH version ships at its own
-    # version: list each release only from the DSH its review ran on (engines.dsh ">=<testedOn> <0.3.0-0").
+    # version: list each release only from the DSH its review ran on, up to the next minor version
+    # (engines.dsh ">=<lowest testedOn> <next minor>-0", such as ">=0.3.0-alpha.1 <0.4.0-0").
     dshGuard: true
     display:
       title:
@@ -1117,13 +1270,58 @@ plugins:
             manager, which owns the OAuth grant. Reviewed by VibeDev from the package manifest and the upstream source at tag
             dsh-v0.2.3-alpha.3; not install-trialled, testedOn names the DSH it targets. No child process, no telemetry, no
             self-update.
+      - version: 0.2.3-alpha.4
+        integrity: sha512-1V3kD/FmZLJtoWl5V9lg7KVnP6KodrKTWzFkhrrNB5oj/Rj8PZO1vNkYLpeSR8jq0Ad78jAvXfZmIDJOZy6CvQ==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.2.3-alpha.4]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.2.3-alpha.4. The package states no DSH
+            requirement but peers @deepseek-ai/cordis ~4.2.0-alpha.3, which DSH 0.2.3-alpha.4 ships and 0.2.3-alpha.3
+            (Cordis 4.2.0-alpha.2) does not; dshGuard lists it from DSH 0.2.3-alpha.4 (engines.dsh ">=0.2.3-alpha.4
+            <0.3.0-0"). Only package.json changed since 0.2.3-alpha.3 (the version, the Cordis peer, schemastery
+            ~3.20.0-alpha.3 and devDependencies); it registers the hosted MCP server https://mcp.notion.com/mcp with the
+            shared MCP manager, which owns the OAuth grant. Reviewed by VibeDev from the package manifest and a
+            file-by-file comparison of the npm tarballs with 0.2.3-alpha.3; not install-trialled, testedOn names the DSH
+            it targets. No child process, no telemetry, no self-update.
+      - version: 0.3.0-alpha.1
+        integrity: sha512-2kw02XPfDBpT8qSEZo7Cpa+3tj/nzqfwvMqVzjvIvCX2L3oPwdSqAvk4p1l1G1QCkw8RXG4MCMoG4U3dmawRBw==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.3.0-alpha.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.3.0-alpha.1. The package states no DSH
+            requirement but peers @deepseek-ai/cordis ~4.2.0-alpha.4, which DSH 0.3.0-alpha.1 ships and 0.2.3-alpha.4
+            (Cordis 4.2.0-alpha.3) does not; dshGuard lists it from DSH 0.3.0-alpha.1 up to the next minor version
+            (engines.dsh ">=0.3.0-alpha.1 <0.4.0-0"). Only package.json changed since 0.2.3-alpha.4 (the version, the
+            Cordis peer, schemastery ~3.20.0-alpha.4 and devDependencies); it registers the hosted MCP server
+            https://mcp.notion.com/mcp with the shared MCP manager, which owns the OAuth grant. Reviewed by VibeDev from
+            the package manifest and a file-by-file comparison of the npm tarballs with 0.2.3-alpha.4; not
+            install-trialled, testedOn names the DSH it targets. No child process, no telemetry, no self-update.
 
   - name: "@deepseek-ai/dsh-linear"
     category: integration
     tags: []
     maintainer: https://github.com/deepseek-ai/deepseek-harness/issues
     # The package states no DSH requirement but peers @deepseek-ai/cordis, which every DSH version ships at its own
-    # version: list each release only from the DSH its review ran on (engines.dsh ">=<testedOn> <0.3.0-0").
+    # version: list each release only from the DSH its review ran on, up to the next minor version
+    # (engines.dsh ">=<lowest testedOn> <next minor>-0", such as ">=0.3.0-alpha.1 <0.4.0-0").
     dshGuard: true
     display:
       title:
@@ -1172,4 +1370,48 @@ plugins:
             manager, which owns the OAuth grant. Reviewed by VibeDev from the package manifest and the upstream source at tag
             dsh-v0.2.3-alpha.3; not install-trialled, testedOn names the DSH it targets. No child process, no telemetry, no
             self-update.
+      - version: 0.2.3-alpha.4
+        integrity: sha512-k7zYNi+QZ8QsHzEch2Nj1BFbwZLZkOD/0TBLXSeqCSJML++AY05fM3m2raoEaPW0s76dNC9LzroG+W/K+rhiNA==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.2.3-alpha.4]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.2.3-alpha.4. The package states no DSH
+            requirement but peers @deepseek-ai/cordis ~4.2.0-alpha.3, which DSH 0.2.3-alpha.4 ships and 0.2.3-alpha.3
+            (Cordis 4.2.0-alpha.2) does not; dshGuard lists it from DSH 0.2.3-alpha.4 (engines.dsh ">=0.2.3-alpha.4
+            <0.3.0-0"). Only package.json changed since 0.2.3-alpha.3 (the version, the Cordis peer, schemastery
+            ~3.20.0-alpha.3 and devDependencies); it registers the hosted MCP server https://mcp.linear.app/mcp with the
+            shared MCP manager, which owns the OAuth grant. Reviewed by VibeDev from the package manifest and a
+            file-by-file comparison of the npm tarballs with 0.2.3-alpha.3; not install-trialled, testedOn names the DSH
+            it targets. No child process, no telemetry, no self-update.
+      - version: 0.3.0-alpha.1
+        integrity: sha512-EdLL+hXB1cKIlgzYZtI5BaLeyW5xikeZfJ1HkBtWTgsVbmyTZAaVaPmFDu+FKkuq3b37afUTU5k4qwkdi+BEaA==
+        review:
+          reviewer: VibeDev
+          date: 2026-12-12
+          license: MIT
+          testedOn: [0.3.0-alpha.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            Official DeepSeek Harness connector, the release for DSH 0.3.0-alpha.1. The package states no DSH
+            requirement but peers @deepseek-ai/cordis ~4.2.0-alpha.4, which DSH 0.3.0-alpha.1 ships and 0.2.3-alpha.4
+            (Cordis 4.2.0-alpha.3) does not; dshGuard lists it from DSH 0.3.0-alpha.1 up to the next minor version
+            (engines.dsh ">=0.3.0-alpha.1 <0.4.0-0"). Only package.json changed since 0.2.3-alpha.4 (the version, the
+            Cordis peer, schemastery ~3.20.0-alpha.4 and devDependencies); it registers the hosted MCP server
+            https://mcp.linear.app/mcp with the shared MCP manager, which owns the OAuth grant. Reviewed by VibeDev from
+            the package manifest and a file-by-file comparison of the npm tarballs with 0.2.3-alpha.4; not
+            install-trialled, testedOn names the DSH it targets. No child process, no telemetry, no self-update.
 
