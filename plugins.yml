@@ -545,6 +545,21 @@ plugins:
           installScripts: []
           sizeException: "自动收录：解包 50.2 MiB，未超过 0.10.5 人工审核时 50.1 MiB 的 125%，沿用其体量说明。Recorded automatically: unpacks to 50.2 MiB, within 125% of the 50.1 MiB reviewed by hand for 0.10.5, whose size reasoning carries over. 解包 52,561,003 B（50.1 MiB，1142 个文件；npm 元数据 dist.unpackedSize 记为 69,880,592 B），超过 20 MiB 上限： 包内随附 Bun 运行时可选依赖（0.10.5 新增 linux-x64/linux-aarch64，按平台只装一个）、本地 Film 服务 （server/film.js 11.4 MB）、文档解析原生模块与 WASM（anydoc 8.3 MB + 6.7 MB）、FFmpeg Worker、工作台 Web 产物， 以及新增的白模预演节点 trumanMap.umd.js（4.7 MB）和工具 trumanMap.tool.js。这些是本地处理能力，不是可裁剪的依赖。 是 0.9.0 人工审核时 45.5 MiB 的 110%。 Unpacks to 50.1 MiB (npm's dist.unpackedSize says 69,880,592 B) for the Bun runtime optional packages (Linux x64/arm64 added in 0.10.5, one installed per platform), the local Film server, the document-parsing native module and WASM, the FFmpeg worker, the workbench Web build, and the new white-box previs node and tool - local processing capability rather than trimmable dependencies. 110% of the 45.5 MiB reviewed by hand for 0.9.0."
           notes: Automated first-party release 0.11.1 from dsh-film; capabilities, install scripts and risk notes are unchanged from 0.11.0.
+      - version: 0.11.2
+        integrity: sha512-Pbm2+alfi24FFlUuYe7SbsOJRWYVfug2vhuTosN/VPncZK3GmVBfh12ofk9lJ7YsepK+NXA5HVbrDE1fGB5yhA==
+        review:
+          reviewer: VibeDev (automated)
+          date: 2026-12-11
+          license: MIT
+          testedOn: [0.2.2-rc.5]
+          capabilities:
+            network: [127.0.0.1, registry.npmjs.org]
+            files: write
+            config: none
+            childProcess: [bun, node, ffmpeg, ffprobe]
+          installScripts: []
+          sizeException: "自动收录：解包 50.2 MiB，未超过 0.10.5 人工审核时 50.1 MiB 的 125%，沿用其体量说明。Recorded automatically: unpacks to 50.2 MiB, within 125% of the 50.1 MiB reviewed by hand for 0.10.5, whose size reasoning carries over. 解包 52,561,003 B（50.1 MiB，1142 个文件；npm 元数据 dist.unpackedSize 记为 69,880,592 B），超过 20 MiB 上限： 包内随附 Bun 运行时可选依赖（0.10.5 新增 linux-x64/linux-aarch64，按平台只装一个）、本地 Film 服务 （server/film.js 11.4 MB）、文档解析原生模块与 WASM（anydoc 8.3 MB + 6.7 MB）、FFmpeg Worker、工作台 Web 产物， 以及新增的白模预演节点 trumanMap.umd.js（4.7 MB）和工具 trumanMap.tool.js。这些是本地处理能力，不是可裁剪的依赖。 是 0.9.0 人工审核时 45.5 MiB 的 110%。 Unpacks to 50.1 MiB (npm's dist.unpackedSize says 69,880,592 B) for the Bun runtime optional packages (Linux x64/arm64 added in 0.10.5, one installed per platform), the local Film server, the document-parsing native module and WASM, the FFmpeg worker, the workbench Web build, and the new white-box previs node and tool - local processing capability rather than trimmable dependencies. 110% of the 45.5 MiB reviewed by hand for 0.9.0."
+          notes: Automated first-party release 0.11.2 from dsh-film; capabilities, install scripts and risk notes are unchanged from 0.11.1.
   - name: "@vibedev-si/dsh-media-viewer"
     category: media
     tags: [vibedev]
@@ -589,6 +604,20 @@ plugins:
             install and after restart; web route /mp registered; no child processes, no outbound connections outside
             installation, no credential reads, no listener of its own, nothing left running. Retested 2026-11-13 on DSH
             0.2.2-rc.2 (install trial of the vibedev-app release/desktop-0.2.2-rc.2 checkout) with the same result.
+      - version: 0.2.3
+        integrity: sha512-0RjJXfkfGQz6+uniE1g8VM/0TVBCHXUdp7BSm+g6PX7K8tDweOb5QTHHXPKenrCDTLKqfPiDb+Bg4Vvud8pBIw==
+        review:
+          reviewer: VibeDev (automated)
+          date: 2026-12-11
+          license: MIT
+          testedOn: [0.2.2-rc.1, 0.2.2-rc.2, 0.2.3-alpha.2]
+          capabilities:
+            network: []
+            files: read
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: Automated first-party release 0.2.3 from @vibedev-si/dsh-media-viewer; capabilities, install scripts and risk notes are unchanged from 0.2.2.
   - name: "@vibedev-si/dsh-island"
     category: session
     tags: [vibedev]
@@ -704,6 +733,21 @@ plugins:
             no self-update. Desktop trial on DSH 0.2.3-alpha.2: install/enable/restart/disable and the main island
             pages, approval card, translation, text selection and settings were exercised; the package is 39 files,
             21.5 MiB unpacked, exactly the reviewed archive.
+      - version: 0.3.1
+        integrity: sha512-aWjhljuHQnM2d7ojp2BDLW6XXccVSPR+Cq8+i4LqTbpOTOOvIDXswNEBlOaPnvLapy0FaEQjukOHKnXILNSAtQ==
+        review:
+          reviewer: VibeDev (automated)
+          date: 2026-12-11
+          license: MIT
+          testedOn: [0.2.2-rc.2, 0.2.3-alpha.2]
+          capabilities:
+            network: [imap.qq.com, api.deepseek.com]
+            files: write
+            config: none
+            childProcess: [vibedev-island, VibeDevCapture, powershell, explorer]
+          installScripts: []
+          sizeException: "自动收录：解包 21.5 MiB，未超过 0.3.0 人工审核时 21.5 MiB 的 125%，沿用其体量说明。Recorded automatically: unpacks to 21.5 MiB, within 125% of the 21.5 MiB reviewed by hand for 0.3.0, whose size reasoning carries over. 解包 21.5 MiB（22.6 MB），超过 20 MiB 上限：包内是 Windows x64 原生岛屿程序 vibedev-island.exe（20.8 MiB， 岛仔 Rust/egui 原生实现）和按需截图/标注助手 VibeDevCapture.exe；两者都是随包分发的原生程序，不是可裁剪的 依赖，也没有跨平台副本。Unpacks to 21.5 MiB because the package ships the Windows x64 native island program (20.8 MiB, Daozai Rust/egui build) and the on-demand VibeDevCapture helper; both are native programs rather than trimmable dependencies, and there is no cross-platform copy."
+          notes: Automated first-party release 0.3.1 from @vibedev-si/dsh-island; capabilities, install scripts and risk notes are unchanged from 0.3.0.
 
   - name: "@deepseek-ai/dsh-feishu"
     category: integration
