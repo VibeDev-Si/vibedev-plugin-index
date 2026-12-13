@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "package": "@deepseek-ai/dsh-feishu",
+  "version": "0.3.0-rc.1",
+  "date": "2026-12-13",
+  "target": "0.3.0-rc.1",
+  "command": "npm run review -- @deepseek-ai/dsh-feishu@0.3.0-rc.1 --previous 0.3.0-alpha.1 --no-trial",
+  "tool": {
+    "index": "3002495"
+  },
+  "static": {
+    "name": "@deepseek-ai/dsh-feishu",
+    "version": "0.3.0-rc.1",
+    "published": "2026-12-12T11:59:01.510Z",
+    "distTags": {
+      "latest": "0.2.3-alpha.1",
+      "alpha": "0.3.0-alpha.1",
+      "next": "0.3.0-rc.1"
+    },
+    "versionsPublished": 7,
+    "versionsLast30Days": 7,
+    "deprecated": null,
+    "integrity": "sha512-hSQmGceUk+GV73UldBOUxe6HEtvq89ssFC9CRVZG2aIs35EvHhjJAluEYvWXAj09qfjHESN0VMeP7BBOHhQBQg==",
+    "license": "MIT",
+    "licenseAccepted": true,
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "provenance": null,
+    "bundle": true,
+    "enginesDsh": null,
+    "dshPeers": {
+      "@deepseek-ai/dsh-cli-account": "0.3.0-rc.1",
+      "@deepseek-ai/dsh-skill": "0.3.0-rc.1",
+      "@deepseek-ai/dsh-subprocess": "0.3.0-rc.1"
+    },
+    "otherPeers": {},
+    "indexEnginesDsh": "0.3.0-rc.1",
+    "declaresDsh": true,
+    "target": "0.3.0-rc.1",
+    "compatibleInDiscover": true,
+    "compatibleAtInstall": true,
+    "unmet": {},
+    "installScripts": [],
+    "npmHasInstallScript": false,
+    "unpackedBytes": 490772,
+    "fileCount": 49,
+    "tarballBytes": 156642,
+    "dependencies": {
+      "@deepseek-ai/dsh-brand": "0.3.0-rc.1",
+      "@deepseek-ai/dsh-util-values": "0.3.0-rc.1",
+      "@deepseek-ai/schemastery": "~3.20.0",
+      "@larksuite/cli": "1.0.100",
+      "yaml": "^2.4.2",
+      "zod": "4.6.6"
+    },
+    "optionalDependencies": {},
+    "description": "Feishu plugin: the official lark-cli with its embedded skills, and account connection from the Plugins page",
+    "keywords": [],
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "homepage": null,
+    "bugs": null,
+    "maintainers": [
+      "imccyu",
+      "tianyicui-deepseek"
+    ],
+    "hints": {
+      "childProcess": [],
+      "network": [],
+      "fileWrites": [],
+      "configWrites": [],
+      "configReads": [],
+      "credentials": [],
+      "environment": [],
+      "dynamicCode": [],
+      "selfUpdate": [],
+      "telemetry": []
+    },
+    "hosts": {},
+    "envVars": {},
+    "dependencyTree": {
+      "count": 14,
+      "truncated": false,
+      "packages": [
+        {
+          "name": "@clack/core",
+          "version": "1.6.0",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@clack/prompts",
+          "version": "1.9.0",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@deepseek-ai/cosmokit",
+          "version": "1.10.0",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@deepseek-ai/dsh-brand",
+          "version": "0.3.0-rc.1",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@deepseek-ai/dsh-util-values",
+          "version": "0.3.0-rc.1",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@deepseek-ai/schemastery",
+          "version": "3.20.0",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@larksuite/cli",
+          "version": "1.0.100",
+          "license": "MIT",
+          "installScript": true
+        },
+        {
+          "name": "@standard-schema/spec",
+          "version": "1.1.0",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "fast-string-truncated-width",
+          "version": "3.0.3",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "fast-string-width",
+          "version": "3.0.2",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "fast-wrap-ansi",
+          "version": "0.2.4",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "sisteransi",
+          "version": "2.0.1",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "yaml",
+          "version": "2.9.1",
+          "license": "ISC",
+          "installScript": false
+        },
+        {
+          "name": "zod",
+          "version": "4.6.6",
+          "license": "MIT",
+          "installScript": false
+        }
+      ],
+      "withInstallScripts": [
+        "@larksuite/cli@1.0.100"
+      ],
+      "licensesOutsideList": [],
+      "unresolved": []
+    }
+  },
+  "trial": {
+    "skipped": "disabled with --no-trial"
+  },
+  "previous": {
+    "version": "0.3.0-alpha.1",
+    "highlights": [
+      "DSH 声明 · engines / peers",
+      "兼容 0.3.0-rc.1 · Compatible",
+      "直接依赖 · Dependencies"
+    ],
+    "files": {
+      "added": 0,
+      "removed": 0,
+      "changed": 1
+    }
+  }
+}
