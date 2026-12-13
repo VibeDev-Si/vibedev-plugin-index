@@ -25,9 +25,9 @@ index:
     zh: 经 VibeDev 团队审核的社区插件。只收录审核过的精确版本；插件仍是第三方代码。
 
 target:
-  # The DSH runtime version VibeDev ships (@deepseek-ai/dsh-app-boot). Every listed version must be compatible with it.
-  # 当前 VibeDev 内置的 DSH 版本。每个收录版本都必须与之兼容。
-  dsh: 0.2.3-alpha.2
+  # Target runtime (@deepseek-ai/dsh-app-boot); keep earlier releases compatible with a reviewed DSH in testedOn.
+  # 目标 DSH 版本。保留与审核记录 testedOn 中某一版本兼容的旧版插件。
+  dsh: 0.3.0-rc.1
 
 policy:
   # Largest unpacked package accepted without review.sizeException (20 MiB).
@@ -581,29 +581,6 @@ plugins:
           文件夹媒体画廊多选后可以加入影视工作台画布。只读取你打开或浏览的工作区文件，插件本身不联网、不上传、不写文件。
           HTML 预览默认允许脚本，页面在隔离的沙箱框架里运行，预览里可以关掉脚本。
     versions:
-      - version: 0.2.2
-        integrity: sha512-vUkmPFuMGDm3IVC/Ezg6xCs4ECy+h5MbETrefqa+39yFl5FQYcoZCJQdmCYmewyR+6aUwcDxFtaOoeG+LnBujw==
-        review:
-          reviewer: VibeDev
-          date: 2026-11-09
-          license: MIT
-          testedOn: [0.2.2-rc.1, 0.2.2-rc.2, 0.2.3-alpha.2]
-          capabilities:
-            network: []
-            files: read
-            config: none
-            childProcess: []
-          installScripts: []
-          notes: >-
-            First-party preview published from github.com/VibeDev-Si/dsh-media-viewer; no dependencies, no install scripts,
-            no npm provenance. The host side registers the /mp web route, which lists media of the workspace and streams
-            files with Range requests (createReadStream, stat); the browser side fetches only that same-origin route.
-            dsh.internal in index.js is the base URL for parsing request paths and is never contacted. Peers
-            dsh-better-sidebar and @deepseek-ai/schemastery are optional. Trial on DSH 0.2.2-rc.1 (installBundle into a
-            temporary profile of the vibedev-app release/desktop-0.2.2-rc.1 checkout): installed and active after hot
-            install and after restart; web route /mp registered; no child processes, no outbound connections outside
-            installation, no credential reads, no listener of its own, nothing left running. Retested 2026-11-13 on DSH
-            0.2.2-rc.2 (install trial of the vibedev-app release/desktop-0.2.2-rc.2 checkout) with the same result.
       - version: 0.2.3
         integrity: sha512-0RjJXfkfGQz6+uniE1g8VM/0TVBCHXUdp7BSm+g6PX7K8tDweOb5QTHHXPKenrCDTLKqfPiDb+Bg4Vvud8pBIw==
         review:
@@ -752,14 +729,14 @@ plugins:
   - name: "@deepseek-ai/dsh-feishu"
     category: integration
     tags: []
-    maintainer: https://github.com/deepseek-ai/deepseek-harness/issues
+    maintainer: https://github.com/deepseek-ai/deepseek-harness/discussions
     display:
       title:
         en: "Feishu (Lark) connector"
         zh: "飞书连接器"
       description:
-        en: "Lets the agent work with Feishu (Lark) documents and wiki, sheets, Base, Drive files, messages and group chats, calendar, video meetings and minutes, tasks, approvals, mail and contacts, through the official lark-cli and the guides embedded in it. You link an app and sign in from the Plugins page. A command-line (CLI) connector: it shares its account configuration and sign-in with the lark-cli in your own terminal, so linking an app replaces that configuration and signing out also signs out your terminal. The agent runs lark-cli as a program on this computer, the CLI talks to Feishu/Lark servers, and credentials and settings are saved on this computer. Installing pulls the official @larksuite/cli package, whose install script downloads its native binary; pnpm blocks it until you approve it on the Plugins page. From 0.2.3-alpha.3, when that binary is missing the connector downloads lark-cli itself on its first check (with curl, from GitHub or the npmmirror registry). macOS and Windows x64 only."
-        zh: "让 Agent 通过官方 lark-cli 和它内置的使用指南处理飞书（Lark）的文档与知识库、多维表格、电子表格、云空间文件、消息与群聊、日程、视频会议与妙记、任务、审批、邮件和通讯录。在「插件」页关联应用并登录。这是命令行（CLI）型连接器：和你终端里的 lark-cli 共用同一份账号配置和登录状态，所以「关联应用」会替换那份配置，「退出登录」也会让你终端里的 lark-cli 退出登录。Agent 会在这台电脑上运行 lark-cli，CLI 会连接飞书/Lark 服务器，凭据和设置保存在本机。安装时会拉取官方 @larksuite/cli 包，它的安装脚本要下载原生程序，pnpm 默认拦截，需要你在「插件」页批准后才能用。0.2.3-alpha.3 起，缺少这个程序时，连接器会在首次检查时自行下载 lark-cli（用 curl，从 GitHub 或 npmmirror 镜像）。仅支持 macOS 和 Windows x64。"
+        en: "Lets the agent use Feishu (Lark) documents, wiki, sheets, Base, Drive, messages, calendar, meetings, tasks, approvals, mail and contacts through the official lark-cli and its guides. Link an app and sign in on the Plugins page. The local CLI connects to Feishu/Lark and shares its saved settings and sign-in with your terminal: linking replaces its app configuration and signing out affects both. pnpm normally holds the @larksuite/cli install script for approval. From 0.2.3-alpha.3, loading the connector with no binary can run that script independently of pnpm. It uses curl to download from GitHub or an npm mirror and verifies SHA-256 before extraction. The CLI pinned by 0.3.0-rc.1 also publishes Linux binaries."
+        zh: "让 Agent 通过官方 lark-cli 和内置指南使用飞书（Lark）文档、知识库、电子表格、多维表格、云空间、消息、日程、会议、任务、审批、邮件和通讯录。在「插件」页关联应用并登录。本机运行的 CLI 会连接飞书/Lark，与终端共用保存在本机的配置和登录状态；关联应用会替换原配置，退出登录也会让终端退出。pnpm 默认拦截 @larksuite/cli 的安装脚本，等待批准。0.2.3-alpha.3 起，若缺少原生程序，连接器加载时可独立于 pnpm 运行此脚本，用 curl 从 GitHub 或 npm 镜像下载并核验 SHA-256 后解压。0.3.0-rc.1 所用的 CLI 也发布了 Linux 版。"
     versions:
       - version: 0.2.3-alpha.2
         integrity: sha512-yWita+DUvLMLlDk3mTqsBo7ACYCWx3kq0ERpRWJIGodWHO1bzlWqiXWbaqEY1NbmGgP0+zwWj3DB3wOWOYYeJg==
@@ -854,18 +831,37 @@ plugins:
             install another lark-cli or run lark-cli update; lib/ is byte-identical. DSH peers and dependencies move to
             0.3.0-alpha.1, the Cordis peer to ~4.2.0-alpha.4. The connector talks only to the vendor service the user
             signs in to and writes its own account/config files. No telemetry, no self-update.
+      - version: 0.3.0-rc.1
+        integrity: sha512-hSQmGceUk+GV73UldBOUxe6HEtvq89ssFC9CRVZG2aIs35EvHhjJAluEYvWXAj09qfjHESN0VMeP7BBOHhQBQg==
+        review:
+          reviewer: VibeDev (agent review)
+          date: 2026-12-13
+          license: MIT
+          testedOn: [0.3.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["lark-cli", "node", "curl", "tar", "powershell"]
+          installScripts: []
+          notes: >-
+            Official connector. Only package.json changed from 0.3.0-alpha.1: DSH peers now pin 0.3.0-rc.1,
+            Cordis ~4.2.0 and schemastery ~3.20.0. @larksuite/cli 1.0.100 still has a postinstall that the
+            connector can also launch on load if the binary is missing. It downloads a SHA-256-pinned CLI,
+            which shares the terminal's account. Isolated RC Loader test with service doubles; no plugin-manager
+            install, lifecycle scripts, vendor CLI or live account tested. See the review for the download paths.
 
   - name: "@deepseek-ai/dsh-dingtalk"
     category: integration
     tags: []
-    maintainer: https://github.com/deepseek-ai/deepseek-harness/issues
+    maintainer: https://github.com/deepseek-ai/deepseek-harness/discussions
     display:
       title:
         en: "DingTalk connector"
         zh: "钉钉连接器"
       description:
-        en: "Lets the agent use DingTalk calendar, to-dos, docs, AI tables, group chats and contacts through the official DingTalk Workspace CLI (dws) and the official DingTalk skills. You sign in from the Plugins page. A command-line (CLI) connector: it shares its sign-in with the dws in your own terminal (kept in ~/.dws and the system keychain), so signing out here also signs your terminal out. On first load it downloads dws and the skills from a pinned release on GitHub (or Gitee) into the DSH cache; the agent then runs dws as a program on this computer and dws talks to DingTalk servers. macOS and Windows x64 only."
-        zh: "让 Agent 通过官方钉钉工作台 CLI（dws）和官方钉钉技能使用钉钉的日程、待办、文档、AI 表格、群聊和通讯录。在「插件」页登录。这是命令行（CLI）型连接器：和你终端里的 dws 共用同一份登录状态（保存在 ~/.dws 和系统钥匙串），所以在这里退出登录也会让你终端里的 dws 退出登录。首次加载时会从 GitHub（或 Gitee）上固定版本的发布包下载 dws 和技能到 DSH 缓存；之后 Agent 会在这台电脑上运行 dws，dws 会连接钉钉服务器。仅支持 macOS 和 Windows x64。"
+        en: "Lets the agent use DingTalk calendar, to-dos, docs, AI tables, group chats and contacts through the official DingTalk Workspace CLI (dws) and the official DingTalk skills. You sign in from the Plugins page. A command-line (CLI) connector: it shares its sign-in with the dws in your own terminal (kept in ~/.dws and the system keychain), so signing out here also signs your terminal out. On first load it downloads dws and the skills from a pinned release on GitHub (or Gitee) into the DSH cache; the agent then runs dws as a program on this computer and dws talks to DingTalk servers. The dws release pinned by 0.3.0-rc.1 also has Linux archives."
+        zh: "让 Agent 通过官方钉钉工作台 CLI（dws）和官方钉钉技能使用钉钉的日程、待办、文档、AI 表格、群聊和通讯录。在「插件」页登录。这是命令行（CLI）型连接器：和你终端里的 dws 共用同一份登录状态（保存在 ~/.dws 和系统钥匙串），所以在这里退出登录也会让你终端里的 dws 退出登录。首次加载时会从 GitHub（或 Gitee）上固定版本的发布包下载 dws 和技能到 DSH 缓存；之后 Agent 会在这台电脑上运行 dws，dws 会连接钉钉服务器。0.3.0-rc.1 所用的 dws 也提供 Linux 发布包。"
     versions:
       - version: 0.2.3-alpha.2
         integrity: sha512-rVDlaxbRFrQn+bqQpIhCa8Ey7+GiHyAFL2Hvci3SLADrCoEo0NJqiGEbMvIGOi9Byk4Hfs3RbLzOf660iEB91g==
@@ -956,18 +952,37 @@ plugins:
             0.3.0-alpha.1, the Cordis peer to ~4.2.0-alpha.4; in the dependency tree DSH's dsh-fs-env is renamed
             dsh-fs-exec-host. The connector talks only to the vendor service the user signs in to and writes its own
             account/config files. No telemetry, no self-update.
+      - version: 0.3.0-rc.1
+        integrity: sha512-Zg9HauwU3JQzzoc9pSxx/UyQHWMk9pzhcPD5V2OuuYxgDC9hR8GMdpB+6+cRfSoAXmW0JoOuzkl0PoryZG5Jbg==
+        review:
+          reviewer: VibeDev (agent review)
+          date: 2026-12-13
+          license: MIT
+          testedOn: [0.3.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["dws"]
+          installScripts: []
+          notes: >-
+            Official connector. Only package.json changed from 0.3.0-alpha.1: DSH peers now pin 0.3.0-rc.1,
+            Cordis ~4.2.0 and schemastery ~3.20.0. Same dws 1.0.71 and skills, fetched on load from GitHub
+            or Gitee and checked against pinned sizes and SHA-256. The CLI shares the terminal's sign-in.
+            No install scripts in the dependency tree. Isolated RC Loader test with service doubles; no
+            plugin-manager install, vendor CLI or live account tested.
 
   - name: "@deepseek-ai/dsh-wecom"
     category: integration
     tags: []
-    maintainer: https://github.com/deepseek-ai/deepseek-harness/issues
+    maintainer: https://github.com/deepseek-ai/deepseek-harness/discussions
     display:
       title:
         en: "WeCom connector"
         zh: "企业微信连接器"
       description:
-        en: "Lets the agent use WeCom docs, calendar, meetings, to-dos and messages through the official wecom-cli and the official WeCom skills. You bind a bot from the Plugins page with a QR code. A command-line (CLI) connector: it shares the bot credentials with the wecom-cli in your own terminal (the CLI's default configuration). The agent runs wecom-cli as a program on this computer and the CLI talks to WeCom servers; the skills are downloaded from the CLI's GitHub repository at a pinned commit into the DSH cache. macOS and Windows x64 only."
-        zh: "让 Agent 通过官方 wecom-cli 和官方企业微信技能使用企业微信的文档、日程、会议、待办和消息。在「插件」页用二维码绑定机器人。这是命令行（CLI）型连接器：和你终端里的 wecom-cli 共用同一份机器人凭据（CLI 的默认配置）。Agent 会在这台电脑上运行 wecom-cli，CLI 会连接企业微信服务器；技能从 CLI 的 GitHub 仓库按固定提交下载到 DSH 缓存。仅支持 macOS 和 Windows x64。"
+        en: "Lets the agent use WeCom docs, calendar, meetings, to-dos and messages through the official wecom-cli and the official WeCom skills. You bind a bot from the Plugins page with a QR code. A command-line (CLI) connector: it shares the bot credentials with the wecom-cli in your own terminal (the CLI's default configuration). The agent runs wecom-cli as a program on this computer and the CLI talks to WeCom servers; the skills are downloaded from the CLI's GitHub repository at a pinned commit into the DSH cache. The CLI used by 0.3.0-rc.1 also provides Linux packages."
+        zh: "让 Agent 通过官方 wecom-cli 和官方企业微信技能使用企业微信的文档、日程、会议、待办和消息。在「插件」页用二维码绑定机器人。这是命令行（CLI）型连接器：和你终端里的 wecom-cli 共用同一份机器人凭据（CLI 的默认配置）。Agent 会在这台电脑上运行 wecom-cli，CLI 会连接企业微信服务器；技能从 CLI 的 GitHub 仓库按固定提交下载到 DSH 缓存。0.3.0-rc.1 所用的 CLI 也提供 Linux 发布包。"
     versions:
       - version: 0.2.3-alpha.2
         integrity: sha512-P0xIK2Q/b1KTK8XB11MVv8rpIE9jM4wmNlThm/CiQr9rZZ+kPKjqv4FqUBkL6U/MJrAbEebJRHYyfOM1hMLGtw==
@@ -1053,18 +1068,36 @@ plugins:
             files. @wecom/cli stays at 1.3.4. DSH peers and dsh-util-values move to 0.3.0-alpha.1, the Cordis peer to
             ~4.2.0-alpha.4. The connector talks only to the vendor service the user signs in to and writes its own
             account/config files. No telemetry, no self-update.
+      - version: 0.3.0-rc.1
+        integrity: sha512-tIgZTpD1ggCXOLmyNPOukTWslejZaP+/7ByodJpluGA74pXBU/r3o/WyXa6yFkqLKHdSWOZ8pbRm/YawgOm4nA==
+        review:
+          reviewer: VibeDev (agent review)
+          date: 2026-12-13
+          license: MIT
+          testedOn: [0.3.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["wecom-cli"]
+          installScripts: []
+          notes: >-
+            Official connector. Only package.json changed from 0.3.0-alpha.1: DSH peers now pin 0.3.0-rc.1,
+            Cordis ~4.2.0 and schemastery ~3.20.0. Same @wecom/cli 1.3.4, shared bot credentials and
+            SHA-256-pinned skills from WecomTeam/wecom-cli commit 078e7e1. No install scripts in the tree.
+            Isolated RC Loader test with service doubles; no plugin-manager install, vendor CLI or live account tested.
 
   - name: "@deepseek-ai/dsh-tencent-meeting"
     category: integration
     tags: []
-    maintainer: https://github.com/deepseek-ai/deepseek-harness/issues
+    maintainer: https://github.com/deepseek-ai/deepseek-harness/discussions
     display:
       title:
         en: "Tencent Meeting connector"
         zh: "腾讯会议连接器"
       description:
-        en: "Lets the agent use Tencent Meeting meetings, recordings, minutes and meeting reports through the official tmeet CLI and its skill. You sign in from the Plugins page. A command-line (CLI) connector: it shares its sign-in with the tmeet in your own terminal (the CLI's default configuration), so signing out here also signs your terminal out. The agent runs tmeet as a program on this computer and tmeet talks to Tencent Meeting servers; the skill is downloaded from the CLI's GitHub repository into the DSH cache. Installing pulls @tencentcloud/tmeet, which has a postinstall script. macOS and Windows x64 only."
-        zh: "让 Agent 通过官方 tmeet CLI 和它的技能使用腾讯会议的会议、录制、纪要和会议报告。在「插件」页登录。这是命令行（CLI）型连接器：和你终端里的 tmeet 共用同一份登录状态（CLI 的默认配置），所以在这里退出登录也会让你终端里的 tmeet 退出登录。Agent 会在这台电脑上运行 tmeet，tmeet 会连接腾讯会议服务器；技能从 CLI 的 GitHub 仓库下载到 DSH 缓存。安装时会拉取 @tencentcloud/tmeet，它带有一个 postinstall 脚本。仅支持 macOS 和 Windows x64。"
+        en: "Lets the agent use Tencent Meeting meetings, recordings, minutes and reports through the official tmeet CLI and its skill. Sign in on the Plugins page. The local CLI talks to Tencent Meeting and shares its saved sign-in with your terminal, so signing out affects both. The skill is downloaded from GitHub to the DSH cache. The @tencentcloud/tmeet dependency has a postinstall script. In 1.1.3, used by connector 0.3.0-rc.1, that script can forcibly stop a running tmeet event bus. The CLI package includes Linux binaries."
+        zh: "让 Agent 通过官方 tmeet CLI 和技能使用腾讯会议的会议、录制、纪要和会议报告。在「插件」页登录。本机运行的 CLI 会连接腾讯会议，与终端共用登录状态；在这里退出登录也会让终端退出。技能从 GitHub 下载到 DSH 缓存。依赖 @tencentcloud/tmeet 带有 postinstall 脚本；连接器 0.3.0-rc.1 使用的 1.1.3 版脚本可能强制停止正在运行的 tmeet 事件总线。该 CLI 包中也有 Linux 版程序。"
     versions:
       - version: 0.2.3-alpha.2
         integrity: sha512-YWpO080/xjPnD20BxZa+9poFq4aLQnwCe4YhhWPqd2nvzstsSMv4jJ/jsikr9SJMfcoQ6xOMnKMiKu4XP9wfZg==
@@ -1158,11 +1191,30 @@ plugins:
             account already reads signed out. DSH peers and dsh-util-values move to 0.3.0-alpha.1, the Cordis peer to
             ~4.2.0-alpha.4. The connector talks only to the vendor service the user signs in to and writes its own
             account/config files. No telemetry, no self-update.
+      - version: 0.3.0-rc.1
+        integrity: sha512-HADuDTh5LHMjaplKcJYNmI3d72cycLv1zaUS2vNE1S3AuOlXiKlA7gYsSMxKy4SVBz62lCl7wcY8n83MQHtGGw==
+        review:
+          reviewer: VibeDev (agent review)
+          date: 2026-12-13
+          license: MIT
+          testedOn: [0.3.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: ["tmeet", "node"]
+          installScripts: []
+          notes: >-
+            Official connector. Only package.json changed from 0.3.0-alpha.1: DSH peers now pin 0.3.0-rc.1,
+            Cordis ~4.2.0 and schemastery ~3.20.0. Same shared tmeet account and SHA-256-pinned guide from
+            TencentCloud/tencentmeeting-cli commit fae35f6. The @tencentcloud/tmeet 1.1.3 dependency's
+            postinstall runs node scripts/cleanup.js, which can force-stop a tmeet event bus. Isolated RC Loader
+            test with service doubles; no plugin-manager install, lifecycle scripts, vendor CLI or live account tested.
 
   - name: "@deepseek-ai/dsh-tencent-docs"
     category: integration
     tags: []
-    maintainer: https://github.com/deepseek-ai/deepseek-harness/issues
+    maintainer: https://github.com/deepseek-ai/deepseek-harness/discussions
     # The package states no DSH requirement but peers @deepseek-ai/cordis, which every DSH version ships at its own
     # version: list each release only from the DSH its review ran on, up to the next minor version
     # (engines.dsh ">=<lowest testedOn> <next minor>-0", such as ">=0.3.0-alpha.1 <0.4.0-0").
@@ -1258,11 +1310,30 @@ plugins:
             https://docs.qq.com/openapi/mcp with the shared MCP manager, which owns the OAuth grant. Reviewed by VibeDev
             from the package manifest and a file-by-file comparison of the npm tarballs with 0.2.3-alpha.4; not
             install-trialled, testedOn names the DSH it targets. No child process, no telemetry, no self-update.
+      - version: 0.3.0-rc.1
+        integrity: sha512-aBh5+JaobEbR02+PXZuXUzF2iVMrjVDXW4ilTYTZ4VRIKKOXNASgA6/OVD0CphgcJo+qfHhriiDWWzOTvw82kA==
+        review:
+          reviewer: VibeDev (agent review)
+          date: 2026-12-13
+          license: MIT
+          testedOn: [0.3.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            Official connector. Only package.json changed from 0.3.0-alpha.1 (version, Cordis ~4.2.0,
+            schemastery ~3.20.0 and dev dependencies). No DSH requirement; dshGuard lists it for
+            >=0.3.0-rc.1 <0.4.0-0. Verified registration of the configurable MCP endpoint (default
+            https://docs.qq.com/openapi/mcp) in isolated RC Loader tests with service doubles. The shared MCP
+            manager stores OAuth grants. No install scripts in the tree; no plugin-manager install or live OAuth tested.
 
   - name: "@deepseek-ai/dsh-notion"
     category: integration
     tags: []
-    maintainer: https://github.com/deepseek-ai/deepseek-harness/issues
+    maintainer: https://github.com/deepseek-ai/deepseek-harness/discussions
     # The package states no DSH requirement but peers @deepseek-ai/cordis, which every DSH version ships at its own
     # version: list each release only from the DSH its review ran on, up to the next minor version
     # (engines.dsh ">=<lowest testedOn> <next minor>-0", such as ">=0.3.0-alpha.1 <0.4.0-0").
@@ -1358,11 +1429,30 @@ plugins:
             https://mcp.notion.com/mcp with the shared MCP manager, which owns the OAuth grant. Reviewed by VibeDev from
             the package manifest and a file-by-file comparison of the npm tarballs with 0.2.3-alpha.4; not
             install-trialled, testedOn names the DSH it targets. No child process, no telemetry, no self-update.
+      - version: 0.3.0-rc.1
+        integrity: sha512-n+lF8SXMb77i5rjjuixdiRKAB/1JfL3GxFsCfmqGcRwVx8a3VaJ/0pBqJQe3gvNOzKRYOuNKfumEsFGJRgtiew==
+        review:
+          reviewer: VibeDev (agent review)
+          date: 2026-12-13
+          license: MIT
+          testedOn: [0.3.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            Official connector. Only package.json changed from 0.3.0-alpha.1 (version, Cordis ~4.2.0,
+            schemastery ~3.20.0 and dev dependencies). No DSH requirement; dshGuard lists it for
+            >=0.3.0-rc.1 <0.4.0-0. Verified registration of the configurable MCP endpoint (default
+            https://mcp.notion.com/mcp) in isolated RC Loader tests with service doubles. The shared MCP
+            manager stores OAuth grants. No install scripts in the tree; no plugin-manager install or live OAuth tested.
 
   - name: "@deepseek-ai/dsh-linear"
     category: integration
     tags: []
-    maintainer: https://github.com/deepseek-ai/deepseek-harness/issues
+    maintainer: https://github.com/deepseek-ai/deepseek-harness/discussions
     # The package states no DSH requirement but peers @deepseek-ai/cordis, which every DSH version ships at its own
     # version: list each release only from the DSH its review ran on, up to the next minor version
     # (engines.dsh ">=<lowest testedOn> <next minor>-0", such as ">=0.3.0-alpha.1 <0.4.0-0").
@@ -1458,4 +1548,22 @@ plugins:
             https://mcp.linear.app/mcp with the shared MCP manager, which owns the OAuth grant. Reviewed by VibeDev from
             the package manifest and a file-by-file comparison of the npm tarballs with 0.2.3-alpha.4; not
             install-trialled, testedOn names the DSH it targets. No child process, no telemetry, no self-update.
-
+      - version: 0.3.0-rc.1
+        integrity: sha512-hVAsaEVNfX1i7Glv9Hcl/awLfVnxMwBm3RHnm/HFhDLKCs+7jIATnA1CmSS0mjtXaMuWPSjoPyIynka7umkpUA==
+        review:
+          reviewer: VibeDev (agent review)
+          date: 2026-12-13
+          license: MIT
+          testedOn: [0.3.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            Official connector. Only package.json changed from 0.3.0-alpha.1 (version, Cordis ~4.2.0,
+            schemastery ~3.20.0 and dev dependencies). No DSH requirement; dshGuard lists it for
+            >=0.3.0-rc.1 <0.4.0-0. Verified registration of the configurable MCP endpoint (default
+            https://mcp.linear.app/mcp) in isolated RC Loader tests with service doubles. The shared MCP
+            manager stores OAuth grants. No install scripts in the tree; no plugin-manager install or live OAuth tested.

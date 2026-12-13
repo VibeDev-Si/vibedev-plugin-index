@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "package": "@deepseek-ai/dsh-linear",
+  "version": "0.3.0-rc.1",
+  "date": "2026-12-13",
+  "target": "0.3.0-rc.1",
+  "command": "npm run review -- @deepseek-ai/dsh-linear@0.3.0-rc.1 --previous 0.3.0-alpha.1 --no-trial",
+  "tool": {
+    "index": "3002495"
+  },
+  "static": {
+    "name": "@deepseek-ai/dsh-linear",
+    "version": "0.3.0-rc.1",
+    "published": "2026-12-12T12:00:40.390Z",
+    "distTags": {
+      "latest": "0.2.3-alpha.1",
+      "alpha": "0.3.0-alpha.1",
+      "next": "0.3.0-rc.1"
+    },
+    "versionsPublished": 7,
+    "versionsLast30Days": 7,
+    "deprecated": null,
+    "integrity": "sha512-hVAsaEVNfX1i7Glv9Hcl/awLfVnxMwBm3RHnm/HFhDLKCs+7jIATnA1CmSS0mjtXaMuWPSjoPyIynka7umkpUA==",
+    "license": "MIT",
+    "licenseAccepted": true,
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "provenance": null,
+    "bundle": true,
+    "enginesDsh": null,
+    "dshPeers": {},
+    "otherPeers": {},
+    "indexEnginesDsh": null,
+    "declaresDsh": false,
+    "target": "0.3.0-rc.1",
+    "compatibleInDiscover": true,
+    "compatibleAtInstall": true,
+    "unmet": {},
+    "installScripts": [],
+    "npmHasInstallScript": false,
+    "unpackedBytes": 339322,
+    "fileCount": 28,
+    "tarballBytes": 115831,
+    "dependencies": {
+      "@deepseek-ai/schemastery": "~3.20.0"
+    },
+    "optionalDependencies": {},
+    "description": "Linear plugin: Linear's hosted MCP server, authorized through the shared MCP manager",
+    "keywords": [],
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "homepage": null,
+    "bugs": null,
+    "maintainers": [
+      "imccyu",
+      "tianyicui-deepseek"
+    ],
+    "hints": {
+      "childProcess": [],
+      "network": [],
+      "fileWrites": [],
+      "configWrites": [],
+      "configReads": [],
+      "credentials": [],
+      "environment": [],
+      "dynamicCode": [],
+      "selfUpdate": [],
+      "telemetry": []
+    },
+    "hosts": {
+      "mcp.linear.app": [
+        "lib/index.js",
+        "src/index.ts"
+      ]
+    },
+    "envVars": {},
+    "dependencyTree": {
+      "count": 3,
+      "truncated": false,
+      "packages": [
+        {
+          "name": "@deepseek-ai/cosmokit",
+          "version": "1.10.0",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@deepseek-ai/schemastery",
+          "version": "3.20.0",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@standard-schema/spec",
+          "version": "1.1.0",
+          "license": "MIT",
+          "installScript": false
+        }
+      ],
+      "withInstallScripts": [],
+      "licensesOutsideList": [],
+      "unresolved": []
+    }
+  },
+  "trial": {
+    "skipped": "disabled with --no-trial"
+  },
+  "previous": {
+    "version": "0.3.0-alpha.1",
+    "highlights": [
+      "直接依赖 · Dependencies"
+    ],
+    "files": {
+      "added": 0,
+      "removed": 0,
+      "changed": 1
+    }
+  }
+}
