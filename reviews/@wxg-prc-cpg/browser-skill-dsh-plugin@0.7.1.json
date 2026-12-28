@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "package": "@wxg-prc-cpg/browser-skill-dsh-plugin",
+  "version": "0.7.1",
+  "date": "2026-12-28",
+  "target": "0.4.0-rc.1",
+  "command": "npm run review -- @wxg-prc-cpg/browser-skill-dsh-plugin@0.7.1 --previous 0.4.2 --no-trial",
+  "tool": {
+    "index": "50c7c7a+changes"
+  },
+  "static": {
+    "name": "@wxg-prc-cpg/browser-skill-dsh-plugin",
+    "version": "0.7.1",
+    "published": "2026-12-21T06:22:10.747Z",
+    "distTags": {
+      "latest": "0.7.1"
+    },
+    "versionsPublished": 16,
+    "versionsLast30Days": 3,
+    "deprecated": null,
+    "integrity": "sha512-uPFYROn7P9JmHjxGQSCkl8pUbgQt/K1chwXps16kEosu6KU3wBhjtzvBkDPPcjueesIfQP3CxTb8gibMs7+gbQ==",
+    "license": "MIT",
+    "licenseAccepted": true,
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "provenance": null,
+    "bundle": true,
+    "enginesDsh": null,
+    "dshPeers": {},
+    "otherPeers": {},
+    "indexEnginesDsh": null,
+    "declaresDsh": false,
+    "target": "0.4.0-rc.1",
+    "compatibleInDiscover": true,
+    "compatibleAtInstall": true,
+    "unmet": {},
+    "installScripts": [],
+    "npmHasInstallScript": false,
+    "unpackedBytes": 203285,
+    "fileCount": 34,
+    "tarballBytes": 68570,
+    "dependencies": {},
+    "optionalDependencies": {},
+    "description": "DeepSeek Harness plugin that bundles the BrowserSkill skill and on-demand bsk CLI setup",
+    "keywords": [
+      "dsh-plugin",
+      "deepseek-harness",
+      "browserskill",
+      "browser-automation"
+    ],
+    "repository": "https://github.com/Tencent/BrowserSkill",
+    "homepage": "https://github.com/Tencent/BrowserSkill/tree/main/packages/dsh-plugin-browserskill#readme",
+    "bugs": "https://github.com/Tencent/BrowserSkill/issues",
+    "maintainers": [
+      "wxg-prc-cpg"
+    ],
+    "hints": {
+      "childProcess": [
+        "bin/install-bsk.mjs",
+        "lib/daemon.mjs",
+        "lib/version.mjs"
+      ],
+      "network": [],
+      "fileWrites": [],
+      "configWrites": [],
+      "configReads": [],
+      "credentials": [],
+      "environment": [
+        "bin/install-bsk.mjs",
+        "lib/daemon.mjs",
+        "lib/env.mjs",
+        "lib/version.mjs"
+      ],
+      "dynamicCode": [],
+      "selfUpdate": [],
+      "telemetry": []
+    },
+    "hosts": {},
+    "envVars": {
+      "BSK_INSTALL_DIR": [
+        "bin/install-bsk.mjs"
+      ],
+      "BSK_VERSION": [
+        "bin/install-bsk.mjs"
+      ],
+      "HOME": [
+        "bin/install-bsk.mjs"
+      ],
+      "USERPROFILE": [
+        "bin/install-bsk.mjs"
+      ]
+    },
+    "dependencyTree": {
+      "count": 0,
+      "truncated": false,
+      "packages": [],
+      "withInstallScripts": [],
+      "licensesOutsideList": [],
+      "unresolved": []
+    }
+  },
+  "trial": {
+    "skipped": "disabled with --no-trial"
+  },
+  "previous": {
+    "version": "0.4.2",
+    "highlights": [
+      "DSH 声明 · engines / peers",
+      "兼容 0.4.0-rc.1 · Compatible",
+      "解包大小 · Unpacked size",
+      "线索：子进程 · Child processes",
+      "环境变量名 · Environment variable names"
+    ],
+    "files": {
+      "added": 19,
+      "removed": 1,
+      "changed": 13
+    }
+  },
+  "compositionTest": {
+    "host": "0.4.0-rc.1",
+    "platform": "darwin-arm64",
+    "method": "pluginManager.installBundle, next boot from the same isolated profile",
+    "observations": {
+      "boot1": {
+        "enabled": true,
+        "installed": true,
+        "version": "0.7.1",
+        "rows": [
+          {
+            "row": "browserskill",
+            "module": "@wxg-prc-cpg/browser-skill-dsh-plugin",
+            "state": "ACTIVE"
+          }
+        ]
+      },
+      "boot2": {
+        "enabled": true,
+        "installed": true,
+        "version": "0.7.1",
+        "rows": [
+          {
+            "row": "browserskill",
+            "module": "@wxg-prc-cpg/browser-skill-dsh-plugin",
+            "state": "ACTIVE"
+          }
+        ]
+      }
+    },
+    "limits": "Requires the external bsk executable and browser extension. The package contains a CLI installer. No signed-in browser was connected or controlled. Keep separate profiles and interactive confirmations."
+  }
+}

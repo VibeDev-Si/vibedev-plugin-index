@@ -16,7 +16,8 @@
     "review": "node scripts/review.mjs",
     "mirror": "node scripts/mirror.mjs",
     "test": "node --test \"test/*.test.mjs\"",
-    "auto-publish": "node scripts/auto-publish.mjs"
+    "auto-publish": "node scripts/auto-publish.mjs",
+    "check:compatibility": "node scripts/compatibility.mjs"
   },
   "dependencies": {
     "@deepseek-ai/dsh-plugin-market-index": "0.2.1-rc.2",

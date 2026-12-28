@@ -32,6 +32,7 @@ jobs:
         run: |
           node scripts/build.mjs --out dist
           node scripts/validate.mjs --index dist/index.json
+          npm run check:compatibility
       - name: Mirror script dry run (no connection is made)
         run: |
           touch "$RUNNER_TEMP/dry-run-key" "$RUNNER_TEMP/dry-run-known-hosts"

@@ -72,7 +72,8 @@ try {
   writeFileSync(join(dir, 'cordis.yml'), '[]\n')
   const profile = {
     name: 'index-check', startedBundles: ['index-check-bundle'], dir, patchPath: join(dir, 'cordis.patch.yml'),
-    installAnchor: join(home, 'package.json'), cwd: home, home, overlays: [], telemetryDisabledEnv: undefined,
+    installAnchor: join(home, 'package.json'), cwd: home, home, telemetryDisabledEnv: undefined,
+    overlays: [], overlayPaths: [], installationPlugins: [],
   }
   ctx = await appBoot.boot('index-check', join(dir, 'cordis.yml'), appBoot.readProfilePatches('index-check', profile), (root) => {
     root.provide('profileContext', profile)
@@ -80,9 +81,9 @@ try {
   })
   const market = ctx.get('pluginMarket')
   const before = market.listIndexes()
-  const page = await market.search(url, { sort: { kind: 'index' }, offset: 0, limit: 10 })
-  const byText = await market.search(url, { text: '上下文', sort: { kind: 'relevance' }, offset: 0, limit: 10 })
-  const byLabel = await market.search(url, { labels: ['network'], sort: { kind: 'index' }, offset: 0, limit: 10 })
+  const page = await market.search(url, { sort: { kind: 'index' }, offset: 0, limit: 50 })
+  const byText = await market.search(url, { text: '上下文', sort: { kind: 'relevance' }, offset: 0, limit: 50 })
+  const byLabel = await market.search(url, { labels: ['network'], sort: { kind: 'index' }, offset: 0, limit: 50 })
   const entry = await market.entry(url, 'dsh-context')
   const short = text => (typeof text === 'string' && text.length > 72 ? `${text.slice(0, 72)}…` : text)
   console.log(JSON.stringify({

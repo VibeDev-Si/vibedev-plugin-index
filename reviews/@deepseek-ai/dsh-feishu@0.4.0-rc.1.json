@@ -1,0 +1,227 @@
+{
+  "schema": 1,
+  "package": "@deepseek-ai/dsh-feishu",
+  "version": "0.4.0-rc.1",
+  "date": "2026-12-28",
+  "target": "0.4.0-rc.1",
+  "command": "npm run review -- @deepseek-ai/dsh-feishu@0.4.0-rc.1 --previous 0.3.0-rc.1 --no-trial",
+  "tool": {
+    "index": "50c7c7a+changes"
+  },
+  "static": {
+    "name": "@deepseek-ai/dsh-feishu",
+    "version": "0.4.0-rc.1",
+    "published": "2026-12-26T16:31:48.741Z",
+    "distTags": {
+      "latest": "0.4.0-rc.1",
+      "alpha": "0.4.0-alpha.3",
+      "next": "0.4.0-rc.1",
+      "stage": "0.0.0-stage.1"
+    },
+    "versionsPublished": 16,
+    "versionsLast30Days": 13,
+    "deprecated": null,
+    "integrity": "sha512-hwvg1DPQIwS88y1knSayBdJipFWvMdSanCMOfk7CF/mdrTJ19XAguTjsGU3BSUMGJrOP4N6xD2iDHw57Gysoxg==",
+    "license": "MIT",
+    "licenseAccepted": true,
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "provenance": null,
+    "bundle": true,
+    "enginesDsh": null,
+    "dshPeers": {
+      "@deepseek-ai/dsh-cli-account": "0.4.0-rc.1",
+      "@deepseek-ai/dsh-skill": "0.4.0-rc.1",
+      "@deepseek-ai/dsh-subprocess": "0.4.0-rc.1"
+    },
+    "otherPeers": {},
+    "indexEnginesDsh": "0.4.0-rc.1",
+    "declaresDsh": true,
+    "target": "0.4.0-rc.1",
+    "compatibleInDiscover": true,
+    "compatibleAtInstall": true,
+    "unmet": {},
+    "installScripts": [],
+    "npmHasInstallScript": false,
+    "unpackedBytes": 491178,
+    "fileCount": 49,
+    "tarballBytes": 156711,
+    "dependencies": {
+      "@deepseek-ai/dsh-brand": "0.4.0-rc.1",
+      "@deepseek-ai/dsh-util-values": "0.4.0-rc.1",
+      "@deepseek-ai/schemastery": "~3.21.0",
+      "@larksuite/cli": "1.0.100",
+      "yaml": "^2.4.2",
+      "zod": "4.6.6"
+    },
+    "optionalDependencies": {},
+    "description": "Feishu plugin: the official lark-cli with its embedded skills, and account connection from the Plugins page",
+    "keywords": [],
+    "repository": "https://github.com/deepseek-ai/deepseek-harness",
+    "homepage": null,
+    "bugs": null,
+    "maintainers": [
+      "imccyu",
+      "deepseek-ai-harness-bot",
+      "tianyicui-deepseek"
+    ],
+    "hints": {
+      "childProcess": [],
+      "network": [],
+      "fileWrites": [],
+      "configWrites": [],
+      "configReads": [],
+      "credentials": [],
+      "environment": [],
+      "dynamicCode": [],
+      "selfUpdate": [],
+      "telemetry": []
+    },
+    "hosts": {},
+    "envVars": {},
+    "dependencyTree": {
+      "count": 14,
+      "truncated": false,
+      "packages": [
+        {
+          "name": "@clack/core",
+          "version": "1.6.1",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@clack/prompts",
+          "version": "1.9.1",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@deepseek-ai/cosmokit",
+          "version": "1.11.0",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@deepseek-ai/dsh-brand",
+          "version": "0.4.0-rc.1",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@deepseek-ai/dsh-util-values",
+          "version": "0.4.0-rc.1",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@deepseek-ai/schemastery",
+          "version": "3.21.0",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "@larksuite/cli",
+          "version": "1.0.100",
+          "license": "MIT",
+          "installScript": true
+        },
+        {
+          "name": "@standard-schema/spec",
+          "version": "1.1.0",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "fast-string-truncated-width",
+          "version": "3.0.3",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "fast-string-width",
+          "version": "3.0.2",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "fast-wrap-ansi",
+          "version": "0.2.4",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "sisteransi",
+          "version": "2.0.1",
+          "license": "MIT",
+          "installScript": false
+        },
+        {
+          "name": "yaml",
+          "version": "2.9.1",
+          "license": "ISC",
+          "installScript": false
+        },
+        {
+          "name": "zod",
+          "version": "4.6.6",
+          "license": "MIT",
+          "installScript": false
+        }
+      ],
+      "withInstallScripts": [
+        "@larksuite/cli@1.0.100"
+      ],
+      "licensesOutsideList": [],
+      "unresolved": []
+    }
+  },
+  "trial": {
+    "skipped": "disabled with --no-trial"
+  },
+  "previous": {
+    "version": "0.3.0-rc.1",
+    "highlights": [
+      "DSH 声明 · engines / peers",
+      "兼容 0.4.0-rc.1 · Compatible",
+      "直接依赖 · Dependencies"
+    ],
+    "files": {
+      "added": 0,
+      "removed": 0,
+      "changed": 21
+    }
+  },
+  "compositionTest": {
+    "host": "0.4.0-rc.1",
+    "platform": "darwin-arm64",
+    "method": "pluginManager.installBundle, next boot from the same isolated profile",
+    "observations": {
+      "boot1": {
+        "enabled": true,
+        "installed": true,
+        "version": "0.4.0-rc.1",
+        "rows": [
+          {
+            "row": "feishu",
+            "module": "@deepseek-ai/dsh-feishu",
+            "state": "ACTIVE"
+          }
+        ]
+      },
+      "boot2": {
+        "enabled": true,
+        "installed": true,
+        "version": "0.4.0-rc.1",
+        "rows": [
+          {
+            "row": "feishu",
+            "module": "@deepseek-ai/dsh-feishu",
+            "state": "ACTIVE"
+          }
+        ]
+      }
+    },
+    "limits": "Lark CLI 1.0.100 requires separate approval and fetches a platform binary. The local test allowed its pinned installer. No tenant sign-in or document access."
+  }
+}
