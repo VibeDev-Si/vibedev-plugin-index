@@ -27,7 +27,7 @@ index:
 target:
   # Target runtime (@deepseek-ai/dsh-app-boot); keep earlier releases compatible with a reviewed DSH in testedOn.
   # 目标 DSH 版本。保留与审核记录 testedOn 中某一版本兼容的旧版插件。
-  dsh: 0.3.0-rc.1
+  dsh: 0.4.0-rc.1
 
 policy:
   # Largest unpacked package accepted without review.sizeException (20 MiB).
@@ -74,6 +74,7 @@ labels:
 plugins:
   - name: "@wxg-prc-cpg/browser-skill-dsh-plugin"
     category: browser
+    dshGuard: true
     tags: []
     # Patch releases of the reviewed minor line only: 0.4.0 added running scripts in pages and file upload and
     # download, which the static checks do not show, so a new minor line waits for a review.
@@ -89,7 +90,7 @@ plugins:
         zh: BrowserSkill 浏览器操作
       description:
         en: >-
-          Lets the agent drive a real browser through Tencent BrowserSkill. Install first, at the same version as this
+          Lets the agent drive a real browser through Tencent BrowserSkill. Version 0.7.1 includes a separate CLI installation helper. Install first, at the same version as this
           plugin: the bsk command-line tool on PATH and the BrowserSkill extension connected in Chrome or Edge
           (github.com/Tencent/BrowserSkill, Quick start). To update, update bsk (and restart its background service) and
           the extension first, then this plugin. If VibeDev reports that it cannot find bsk, restart VibeDev or set the
@@ -101,6 +102,7 @@ plugins:
           service updates itself every 30 minutes by default; set the environment variable BSK_AUTO_UPDATE=off to keep it
           at the version that matches this plugin.
         zh: >-
+          0.7.1 附带独立的 bsk 安装助手。请先确认版本和安装来源，使用独立浏览器配置。
           让 Agent 通过腾讯 BrowserSkill 操作真实浏览器。安装前先装好两样，版本与本插件相同：bsk 命令行工具（加入 PATH），以及
           Chrome 或 Edge 里已连接 bsk 的 BrowserSkill 扩展（见 github.com/Tencent/BrowserSkill 的 Quick start）。升级时先升级
           bsk（并重启它的后台服务）和扩展，再升级本插件。如果 VibeDev 提示找不到 bsk，重启 VibeDev，或在插件配置的 bskPath
@@ -180,6 +182,24 @@ plugins:
             childProcess: [bsk]
           installScripts: []
           notes: "Automated third-party release under autoFollow (updates: patch): npm maintainers wxg-prc-cpg; published by wxg-prc-cpg; no npm provenance; published 2026-11-05T12:25:43.950Z, at least 72 hours before it was listed. Hosts, environment variables, code-hint categories, dependencies and dependency tree stay within 0.4.1, reviewed by hand on 2026-11-02; capabilities, install scripts and testedOn are carried over from it. Not trial-installed."
+      - version: 0.7.1
+        integrity: sha512-uPFYROn7P9JmHjxGQSCkl8pUbgQt/K1chwXps16kEosu6KU3wBhjtzvBkDPPcjueesIfQP3CxTb8gibMs7+gbQ==
+        review:
+          reviewer: VibeDev local QA
+          date: 2026-12-28
+          license: MIT
+          testedOn: [0.4.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: [bsk, node]
+          installScripts: []
+          notes: >-
+            RC.1 arm64 desktop profile. Installed from npm with the plugin manager and active before
+            and after restart. Requires the external bsk executable and browser extension. The
+            package contains a CLI installer. No signed-in browser was connected or controlled. Keep
+            separate profiles and interactive confirmations.
   - name: dsh-context
     category: usage
     tags: []
@@ -233,7 +253,7 @@ plugins:
           reviewer: VibeDev
           date: 2026-11-02
           license: Apache-2.0
-          testedOn: [0.2.1-rc.2, 0.2.2-alpha.2]
+          testedOn: [0.2.1-rc.2, 0.2.2-alpha.2, 0.4.0-rc.1]
           capabilities:
             network: [api.deepseek.com, models.dev, registry.npmjs.org, registry.npmmirror.com]
             files: write
@@ -566,7 +586,7 @@ plugins:
           reviewer: VibeDev (automated)
           date: 2026-12-23
           license: MIT
-          testedOn: [0.2.2-rc.5]
+          testedOn: [0.2.2-rc.5, 0.4.0-rc.1]
           capabilities:
             network: [127.0.0.1, registry.npmjs.org]
             files: write
@@ -616,7 +636,7 @@ plugins:
           reviewer: VibeDev (automated)
           date: 2026-12-23
           license: MIT
-          testedOn: [0.2.2-rc.1, 0.2.2-rc.2, 0.2.3-alpha.2]
+          testedOn: [0.2.2-rc.1, 0.2.2-rc.2, 0.2.3-alpha.2, 0.4.0-rc.1]
           capabilities:
             network: []
             files: read
@@ -879,7 +899,24 @@ plugins:
             connector can also launch on load if the binary is missing. It downloads a SHA-256-pinned CLI,
             which shares the terminal's account. Isolated RC Loader test with service doubles; no plugin-manager
             install, lifecycle scripts, vendor CLI or live account tested. See the review for the download paths.
-
+      - version: 0.4.0-rc.1
+        integrity: sha512-hwvg1DPQIwS88y1knSayBdJipFWvMdSanCMOfk7CF/mdrTJ19XAguTjsGU3BSUMGJrOP4N6xD2iDHw57Gysoxg==
+        review:
+          reviewer: VibeDev local QA
+          date: 2026-12-28
+          license: MIT
+          testedOn: [0.4.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: [curl, lark-cli, node, powershell, tar]
+          installScripts: []
+          notes: >-
+            RC.1 arm64 desktop profile. Installed from npm with the plugin manager and active before
+            and after restart. Lark CLI 1.0.100 requires separate approval and fetches a platform
+            binary. The local test allowed its pinned installer. No tenant sign-in or document
+            access.
   - name: "@deepseek-ai/dsh-dingtalk"
     category: integration
     tags: []
@@ -1000,7 +1037,23 @@ plugins:
             or Gitee and checked against pinned sizes and SHA-256. The CLI shares the terminal's sign-in.
             No install scripts in the dependency tree. Isolated RC Loader test with service doubles; no
             plugin-manager install, vendor CLI or live account tested.
-
+      - version: 0.4.0-rc.1
+        integrity: sha512-p669ivJU2zHnD4ukNSGUJnwGLrgjemS+VKLhkeYxdle0wsh1PnCNkxdksPuIWx/X1UnbmNTICook6xdRsG1t0Q==
+        review:
+          reviewer: VibeDev local QA
+          date: 2026-12-28
+          license: MIT
+          testedOn: [0.4.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: [dws]
+          installScripts: []
+          notes: >-
+            RC.1 arm64 desktop profile. Installed from npm with the plugin manager and active before
+            and after restart. DWS CLI may install or launch external commands. No DingTalk sign-in
+            or access to tenant data.
   - name: "@deepseek-ai/dsh-wecom"
     category: integration
     tags: []
@@ -1115,7 +1168,23 @@ plugins:
             Cordis ~4.2.0 and schemastery ~3.20.0. Same @wecom/cli 1.3.4, shared bot credentials and
             SHA-256-pinned skills from WecomTeam/wecom-cli commit 078e7e1. No install scripts in the tree.
             Isolated RC Loader test with service doubles; no plugin-manager install, vendor CLI or live account tested.
-
+      - version: 0.4.0-rc.1
+        integrity: sha512-4827ZhTLsP6dvJU8a27IzY+2Qp+wdwfkZLTxW6XTAzjI9sKtMOkHczTeEoXG0sRzZ8mvsIGNaeOcjdQnyTTc3Q==
+        review:
+          reviewer: VibeDev local QA
+          date: 2026-12-28
+          license: MIT
+          testedOn: [0.4.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: [wecom-cli]
+          installScripts: []
+          notes: >-
+            RC.1 arm64 desktop profile. Installed from npm with the plugin manager and active before
+            and after restart. The plugin can launch wecom-cli. No enterprise account or real
+            conversation was connected.
   - name: "@deepseek-ai/dsh-tencent-meeting"
     category: integration
     tags: []
@@ -1239,7 +1308,23 @@ plugins:
             TencentCloud/tencentmeeting-cli commit fae35f6. The @tencentcloud/tmeet 1.1.3 dependency's
             postinstall runs node scripts/cleanup.js, which can force-stop a tmeet event bus. Isolated RC Loader
             test with service doubles; no plugin-manager install, lifecycle scripts, vendor CLI or live account tested.
-
+      - version: 0.4.0-rc.1
+        integrity: sha512-jijZ8Nl1xbAScxjIK5JyMcEdUkvAcCmL5LLuzUgvk72CxyuTCZRz4tZYtYUrgb9a96LSZIewpH1MsZOO4jT/HA==
+        review:
+          reviewer: VibeDev local QA
+          date: 2026-12-28
+          license: MIT
+          testedOn: [0.4.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: [node, tmeet]
+          installScripts: []
+          notes: >-
+            RC.1 arm64 desktop profile. Installed from npm with the plugin manager and active before
+            and after restart. The pinned tmeet 1.1.3 dependency required a separate build
+            confirmation. It runs a cleanup hook. No meeting account was connected.
   - name: "@deepseek-ai/dsh-tencent-docs"
     category: integration
     tags: []
@@ -1358,7 +1443,23 @@ plugins:
             >=0.3.0-rc.1 <0.4.0-0. Verified registration of the configurable MCP endpoint (default
             https://docs.qq.com/openapi/mcp) in isolated RC Loader tests with service doubles. The shared MCP
             manager stores OAuth grants. No install scripts in the tree; no plugin-manager install or live OAuth tested.
-
+      - version: 0.4.0-rc.1
+        integrity: sha512-aQSmXWhjOw2F3gC+nLOL/RClqNjBhVOqWvb+3oW4qw7yzYxatT5UztCsotp4KoX9ZCswmJmEJKjcEv93QkrjLw==
+        review:
+          reviewer: VibeDev local QA
+          date: 2026-12-28
+          license: MIT
+          testedOn: [0.4.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            RC.1 arm64 desktop profile. Installed from npm with the plugin manager and active before
+            and after restart. The endpoint and OAuth grants use the MCP manager. No document access
+            or account linking.
   - name: "@deepseek-ai/dsh-notion"
     category: integration
     tags: []
@@ -1477,7 +1578,23 @@ plugins:
             >=0.3.0-rc.1 <0.4.0-0. Verified registration of the configurable MCP endpoint (default
             https://mcp.notion.com/mcp) in isolated RC Loader tests with service doubles. The shared MCP
             manager stores OAuth grants. No install scripts in the tree; no plugin-manager install or live OAuth tested.
-
+      - version: 0.4.0-rc.1
+        integrity: sha512-ozq8GEQqElo5OrnJVcsZmd7EoNVwotmc9l8RyAc3FboFM8O9xho0ewAPNfzIjNiLX1Y1XKTnvUi49RbVaq4LZg==
+        review:
+          reviewer: VibeDev local QA
+          date: 2026-12-28
+          license: MIT
+          testedOn: [0.4.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            RC.1 arm64 desktop profile. Installed from npm with the plugin manager and active before
+            and after restart. The MCP manager owns the configurable Notion endpoint and OAuth
+            grants. No workspace was connected.
   - name: "@deepseek-ai/dsh-linear"
     category: integration
     tags: []
@@ -1596,3 +1713,20 @@ plugins:
             >=0.3.0-rc.1 <0.4.0-0. Verified registration of the configurable MCP endpoint (default
             https://mcp.linear.app/mcp) in isolated RC Loader tests with service doubles. The shared MCP
             manager stores OAuth grants. No install scripts in the tree; no plugin-manager install or live OAuth tested.
+      - version: 0.4.0-rc.1
+        integrity: sha512-CrQza29Fk3uAI/beW4UZTiqkml6osz8H465DD5oBdyHKIM9kkxvRxNLbIbXltOi2Ok83X7jfpvowUM8DvBI8OQ==
+        review:
+          reviewer: VibeDev local QA
+          date: 2026-12-28
+          license: MIT
+          testedOn: [0.4.0-rc.1]
+          capabilities:
+            network: ["*"]
+            files: write
+            config: none
+            childProcess: []
+          installScripts: []
+          notes: >-
+            RC.1 arm64 desktop profile. Installed from npm with the plugin manager and active before
+            and after restart. The MCP manager owns the configurable Linear endpoint and OAuth
+            grants. No workspace was connected.

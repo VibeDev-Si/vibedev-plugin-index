@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "package": "dsh-context",
+  "version": "0.101.2",
+  "date": "2026-12-28",
+  "target": "0.4.0-rc.1",
+  "command": "npm run review -- dsh-context@0.101.2 --previous 0.78.1 --no-trial",
+  "tool": {
+    "index": "50c7c7a+changes"
+  },
+  "static": {
+    "name": "dsh-context",
+    "version": "0.101.2",
+    "published": "2026-12-28T07:49:18.857Z",
+    "distTags": {
+      "latest": "0.101.2"
+    },
+    "versionsPublished": 194,
+    "versionsLast30Days": 23,
+    "deprecated": null,
+    "integrity": "sha512-cZPxPcK1G1pu0R48eflM6HoIXRLF1iPESX7mpLVxLk1dx92iXyxm8bMR4OR5yJXwRnKVjmGXZfUluDX9YxwSKg==",
+    "license": "Apache-2.0",
+    "licenseAccepted": true,
+    "licenseFiles": [
+      "LICENSE"
+    ],
+    "provenance": {
+      "repository": "https://github.com/bowenliang123/dsh-context",
+      "ref": "refs/tags/v0.101.2",
+      "workflow": ".github/workflows/release.yml",
+      "commit": "f784e60ecfc0676f5843f1aa9b3c0a9d3a25366e"
+    },
+    "bundle": true,
+    "enginesDsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.5 || >=0.4.0-rc.1",
+    "dshPeers": {
+      "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.5 || >=0.4.0-rc.1",
+      "@deepseek-ai/dsh-session": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.5 || >=0.4.0-rc.1"
+    },
+    "otherPeers": {
+      "react": "^18.3.1 || ^19.3.1",
+      "react-dom": "^18.3.1 || ^19.3.1"
+    },
+    "indexEnginesDsh": ">=0.2.0-rc.2 || >=0.2.1-rc.2 || >=0.2.2-rc.1 || >=0.3.0-rc.5 || >=0.4.0-rc.1",
+    "declaresDsh": true,
+    "target": "0.4.0-rc.1",
+    "compatibleInDiscover": true,
+    "compatibleAtInstall": true,
+    "unmet": {},
+    "installScripts": [],
+    "npmHasInstallScript": false,
+    "unpackedBytes": 2264335,
+    "fileCount": 22,
+    "tarballBytes": 601776,
+    "dependencies": {
+      "zod": "^4.6.6"
+    },
+    "optionalDependencies": {},
+    "description": "A DeepSeek Harness plugin for context insight and management, with context dashboard and context command, for understanding how the context is made of, and how it evolves.",
+    "keywords": [
+      "deepseek-harness",
+      "dsh",
+      "cordis",
+      "plugin",
+      "context",
+      "token",
+      "ui"
+    ],
+    "repository": "https://github.com/bowenliang123/dsh-context",
+    "homepage": "https://github.com/bowenliang123/dsh-context",
+    "bugs": "https://github.com/bowenliang123/dsh-context/issues",
+    "maintainers": [
+      "bowenliang123"
+    ],
+    "hints": {
+      "childProcess": [],
+      "network": [
+        "lib/client.js",
+        "lib/index.js"
+      ],
+      "fileWrites": [
+        "lib/client.js",
+        "lib/index.js"
+      ],
+      "configWrites": [],
+      "configReads": [
+        "lib/index.js"
+      ],
+      "credentials": [
+        "lib/index.js"
+      ],
+      "environment": [
+        "lib/index.js"
+      ],
+      "dynamicCode": [
+        "lib/index.js"
+      ],
+      "selfUpdate": [
+        "lib/client.js",
+        "lib/index.js"
+      ],
+      "telemetry": []
+    },
+    "hosts": {
+      "api.deepseek.com": [
+        "lib/index.js"
+      ],
+      "cdn.jsdelivr.net": [
+        "lib/index.js"
+      ],
+      "cdn.simpleicons.org": [
+        "lib/client.js",
+        "lib/index.js"
+      ],
+      "models.dev": [
+        "lib/client.js",
+        "lib/index.js"
+      ],
+      "platform.deepseek.com": [
+        "lib/client.js",
+        "lib/index.js"
+      ],
+      "raw.githubusercontent.com": [
+        "lib/client.js",
+        "lib/index.js"
+      ],
+      "registry.npmjs.org": [
+        "lib/index.js"
+      ],
+      "registry.npmmirror.com": [
+        "lib/index.js"
+      ],
+      "www.deepseek.com": [
+        "lib/client.js"
+      ]
+    },
+    "envVars": {},
+    "dependencyTree": {
+      "count": 1,
+      "truncated": false,
+      "packages": [
+        {
+          "name": "zod",
+          "version": "4.6.7",
+          "license": "MIT",
+          "installScript": false
+        }
+      ],
+      "withInstallScripts": [],
+      "licensesOutsideList": [],
+      "unresolved": []
+    }
+  },
+  "trial": {
+    "skipped": "disabled with --no-trial"
+  },
+  "previous": {
+    "version": "0.78.1",
+    "highlights": [
+      "DSH 声明 · engines / peers",
+      "直接依赖 · Dependencies",
+      "解包大小 · Unpacked size",
+      "代码中的主机 · Hosts in code",
+      "线索：动态代码 · Dynamic code",
+      "线索：自我更新线索 · Self-update hints"
+    ],
+    "files": {
+      "added": 13,
+      "removed": 1,
+      "changed": 6
+    }
+  },
+  "compositionTest": {
+    "host": "0.4.0-rc.1",
+    "platform": "darwin-arm64",
+    "method": "pluginManager.installBundle, next boot from the same isolated profile",
+    "observations": {
+      "boot1": {
+        "enabled": true,
+        "installed": true,
+        "version": "0.101.2",
+        "rows": [
+          {
+            "row": "dsh-context",
+            "module": "dsh-context",
+            "state": "ACTIVE"
+          }
+        ]
+      },
+      "boot2": {
+        "enabled": true,
+        "installed": true,
+        "version": "0.101.2",
+        "rows": [
+          {
+            "row": "dsh-context",
+            "module": "dsh-context",
+            "state": "ACTIVE"
+          }
+        ]
+      }
+    },
+    "limits": "Metadata requests and configuration reads need review. This candidate stays out of the default catalog pending policy review. No real account or balance query."
+  }
+}

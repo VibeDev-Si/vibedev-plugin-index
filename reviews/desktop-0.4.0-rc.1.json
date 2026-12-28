@@ -1,0 +1,449 @@
+{
+  "platform": "macOS arm64",
+  "host": "0.4.0-rc.1",
+  "date": "2026-12-28",
+  "source": "Desktop local prepared runtime, isolated profile",
+  "scope": "Plugin registration and lifecycle only. No Windows native app or real accounts. Island installed from a local tarball.",
+  "defaultsWithLocalIsland": {
+    "@vibedev-si/dsh-cc": {
+      "version": "0.1.5",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@vibedev-si/dsh-vibedev": {
+      "version": "0.14.3",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@vibedev-si/dsh-vibedev-messages": {
+      "version": "0.2.6",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@vibedev-si/dsh-vibedev-remote-access": {
+      "version": "0.4.2",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@vibedev-si/dsh-vibedev-super": {
+      "version": "0.1.11",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@vibedev-si/dsh-island": {
+      "version": "0.3.2",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "dsh-film": {
+      "version": "0.11.3",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@vibedev-si/dsh-media-viewer": {
+      "version": "0.2.4",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@wxg-prc-cpg/browser-skill-dsh-plugin": {
+      "version": "0.7.1",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "dsh-context": {
+      "version": "0.78.1",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@deepseek-ai/dsh-feishu": {
+      "version": "0.4.0-rc.1",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@deepseek-ai/dsh-dingtalk": {
+      "version": "0.4.0-rc.1",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@deepseek-ai/dsh-wecom": {
+      "version": "0.4.0-rc.1",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@deepseek-ai/dsh-tencent-meeting": {
+      "version": "0.4.0-rc.1",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@deepseek-ai/dsh-tencent-docs": {
+      "version": "0.4.0-rc.1",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@deepseek-ai/dsh-notion": {
+      "version": "0.4.0-rc.1",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    },
+    "@deepseek-ai/dsh-linear": {
+      "version": "0.4.0-rc.1",
+      "loaded": [
+        "ACTIVE"
+      ],
+      "restarted": [
+        "ACTIVE"
+      ]
+    }
+  },
+  "alternativeContext": {
+    "version": "0.101.2",
+    "loaded": [
+      "ACTIVE"
+    ],
+    "restarted": [
+      "ACTIVE"
+    ]
+  },
+  "lifecycle": [
+    {
+      "name": "@deepseek-ai/dsh-linear",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    },
+    {
+      "name": "@deepseek-ai/dsh-notion",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    },
+    {
+      "name": "@deepseek-ai/dsh-tencent-docs",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    },
+    {
+      "name": "@deepseek-ai/dsh-tencent-meeting",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    },
+    {
+      "name": "@deepseek-ai/dsh-wecom",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    },
+    {
+      "name": "@deepseek-ai/dsh-dingtalk",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    },
+    {
+      "name": "@deepseek-ai/dsh-feishu",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    },
+    {
+      "name": "dsh-context",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    },
+    {
+      "name": "@wxg-prc-cpg/browser-skill-dsh-plugin",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    },
+    {
+      "name": "@vibedev-si/dsh-media-viewer",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    },
+    {
+      "name": "dsh-film",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    },
+    {
+      "name": "@vibedev-si/dsh-island",
+      "disable": {
+        "application": "applied",
+        "enabled": false,
+        "installed": true,
+        "states": [
+          "not mounted"
+        ]
+      },
+      "enable": {
+        "application": "applied",
+        "enabled": true,
+        "installed": true,
+        "states": [
+          "ACTIVE"
+        ]
+      },
+      "remove": {
+        "application": "applied",
+        "states": []
+      }
+    }
+  ]
+}
